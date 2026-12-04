@@ -3,66 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rybakov — сайт скоро появится</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: linear-gradient(135deg, #1a2a4a 0%, #0d1526 100%);
-            color: #ffffff;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 6px 16px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 999px;
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #9fb3d8;
-            margin-bottom: 24px;
-        }
-
-        h1 {
-            font-size: 42px;
-            margin-bottom: 16px;
-        }
-
-        p {
-            font-size: 18px;
-            color: #c3cee3;
-            max-width: 520px;
-            line-height: 1.6;
-        }
-
-        footer {
-            position: fixed;
-            bottom: 20px;
-            left: 0;
-            right: 0;
-            font-size: 13px;
-            color: #6b7a99;
-        }
-    </style>
+    <title>Василий Рыбаков — консультант по управлению и бизнес-трекер</title>
+    <meta name="description" content="Диагностика бизнеса, трекинг и апгрейд системы управления. Сопровождаю предпринимателей в увеличении выручки без резкого роста затрат.">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+    <header class="site-header" id="top">
+        <div class="container site-header__inner">
+            <a class="logo" href="#top">
+                <span class="logo__name">Василий Рыбаков</span>
+                <span class="logo__tagline">Консультант по управлению</span>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="#services">Услуги</a>
+                <a href="#case">Кейсы</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#book">Книга</a>
+                <a href="#blog">Блог</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div class="site-header__contacts">
+                <a class="site-header__phone" href="tel:88129990776">8 (812) 999 0 776</a>
+                <a class="btn btn--small" href="#contacts">Записаться</a>
+            </div>
+            <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
     <main>
-        <div class="badge">Тестовая страница</div>
-        <h1>Сайт скоро появится</h1>
-        <p>Мы готовим что-то интересное. Эта страница размещена через GitHub Pages и подтверждает, что публикация работает.</p>
+
+        <section class="hero">
+            <div class="container">
+                <p class="hero__badge">Консультант по управлению · бизнес-трекер</p>
+                <h1 class="hero__title">Сопровождаю предпринимателей в&nbsp;увеличении выручки — без резкого роста затрат</h1>
+                <p class="hero__subtitle">Диагностика бизнеса · Трекинг · Апгрейд системы управления</p>
+                <div class="hero__actions">
+                    <a class="btn" href="#contacts">Бесплатная консультация</a>
+                    <a class="btn btn--ghost" href="#quiz">Экспресс-оценка за 3 минуты</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="container">
+                <h2>Обо мне</h2>
+                <p class="section__placeholder">Раздел в разработке: фото, опыт, ключевые цифры.</p>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="services">
+            <div class="container">
+                <h2>Услуги</h2>
+                <div class="cards">
+                    <article class="card">
+                        <h3>Диагностика бизнеса</h3>
+                        <p class="card__price">30 000 ₽</p>
+                        <p>Комплексный анализ состояния организации по ключевым направлениям и уровням. Диагностический отчёт + консультация за 1–2 дня.</p>
+                        <a class="card__link" href="#contacts">Заказать диагностику →</a>
+                    </article>
+                    <article class="card">
+                        <h3>Трекинг</h3>
+                        <p class="card__price">150 000 ₽/мес</p>
+                        <p>Сопровождение реализации потенциала бизнеса: недельные спринты, интенсив от 12 недель, поддержка 12×6.</p>
+                        <a class="card__link" href="#contacts">Обсудить трекинг →</a>
+                    </article>
+                    <article class="card">
+                        <h3>Апгрейд системы управления</h3>
+                        <p class="card__price">290 000 ₽</p>
+                        <p>Безопасная модернизация системы управления: работа с командой, структурой и процессами. 1–2 месяца + 3 месяца поддержки.</p>
+                        <a class="card__link" href="#contacts">Заказать апгрейд →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="case">
+            <div class="container">
+                <h2>Кейс: +20% к производительности команды = +100% к прибыли</h2>
+                <p class="section__placeholder">Раздел в разработке: расчёт пользы + интерактивный калькулятор инвестиций.</p>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="reviews">
+            <div class="container">
+                <h2>Отзывы клиентов</h2>
+                <p class="section__placeholder">Раздел в разработке: 3–4 ключевых отзыва + остальные под катом.</p>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="book">
+            <div class="container">
+                <h2>Книга «Управленческий хаос»</h2>
+                <p class="section__placeholder">Раздел в разработке: обложка, описание, бронирование экземпляра.</p>
+            </div>
+        </section>
+
+        <section class="section" id="quiz">
+            <div class="container">
+                <h2>Экспресс-оценка состояния организации</h2>
+                <p class="section__placeholder">Раздел в разработке: собственный квиз вместо Яндекс Форм — корректный на ПК и мобильных.</p>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="blog">
+            <div class="container">
+                <h2>Блог</h2>
+                <p class="section__placeholder">Раздел в разработке: книги, статьи, посты, справочники.</p>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="contacts">
+            <div class="container">
+                <h2>Свяжитесь со мной</h2>
+                <p>Василий Рыбаков — консультант по управлению, бизнес-трекер</p>
+                <p>
+                    <a class="site-header__phone" href="tel:88129990776">8 (812) 999 0 776</a><br>
+                    <a href="mailto:inbox@rybakov.expert">inbox@rybakov.expert</a>
+                </p>
+                <p class="section__placeholder">Раздел в разработке: форма заявки на бесплатную консультацию.</p>
+            </div>
+        </section>
+
     </main>
-    <footer>© 2026 Rybakov</footer>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>© <span id="year">2026</span> Василий Рыбаков. Все права защищены.</p>
+            <p class="site-footer__links">
+                <a href="#">Политика конфиденциальности</a> · <a href="#">Пользовательское соглашение</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
 </body>
 </html>

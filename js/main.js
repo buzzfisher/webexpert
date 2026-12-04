@@ -1,0 +1,16 @@
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+
+burger.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('nav--open');
+    burger.setAttribute('aria-expanded', isOpen);
+});
+
+nav.addEventListener('click', (event) => {
+    if (event.target.tagName === 'A') {
+        nav.classList.remove('nav--open');
+        burger.setAttribute('aria-expanded', 'false');
+    }
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
