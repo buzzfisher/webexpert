@@ -322,7 +322,7 @@ a {
     color: var(--color-accent);
 }
 
-.service__lead {
+.service .service__lead {
     font-size: 14px;
     color: var(--color-accent);
 }
@@ -332,7 +332,7 @@ a {
     color: rgba(255, 255, 255, 0.8);
 }
 
-.service__list-title {
+.service .service__list-title {
     font-weight: 600;
     color: #fff;
 }
