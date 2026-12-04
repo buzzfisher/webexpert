@@ -322,16 +322,8 @@ a {
     color: var(--color-accent);
 }
 
-.service__price-note {
-    font-size: 14px;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.55);
-}
-
 .service__lead {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-size: 14px;
     color: rgba(255, 255, 255, 0.55);
 }
 
