@@ -269,10 +269,6 @@ a {
     color: #fff;
 }
 
-.section--dark .card__link {
-    color: var(--color-accent);
-}
-
 .section__placeholder {
     color: var(--color-muted);
     font-style: italic;
@@ -282,14 +278,25 @@ a {
     color: rgba(255, 255, 255, 0.5);
 }
 
-/* Карточки услуг */
-.cards {
+/* Услуги */
+.section__lead {
+    font-size: 19px;
+    color: var(--color-muted);
+    margin: -12px 0 32px;
+}
+
+.section--dark .section__lead {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.services {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+    align-items: start;
 }
 
-.card {
+.service {
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -299,25 +306,70 @@ a {
     border-radius: var(--radius);
 }
 
-.card h3 {
+.service__head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.service h3 {
     font-size: 22px;
 }
 
-.card__price {
-    font-size: 26px;
+.service__price {
+    font-size: 24px;
     font-weight: 700;
     color: var(--color-accent);
 }
 
-.card p {
+.service__price-note {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.service__lead {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.service p {
     font-size: 16px;
     color: rgba(255, 255, 255, 0.8);
 }
 
-.card__link {
-    margin-top: auto;
+.service__list-title {
     font-weight: 600;
-    text-decoration: none;
+    color: #fff;
+}
+
+.service__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.service__list li {
+    position: relative;
+    padding-left: 24px;
+}
+
+.service__list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.service__cta {
+    margin-top: 8px;
+    align-self: flex-start;
 }
 
 /* Подвал */
@@ -403,7 +455,7 @@ a {
         font-size: 36px;
     }
 
-    .cards {
+    .services {
         grid-template-columns: 1fr;
     }
 
