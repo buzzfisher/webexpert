@@ -1,0 +1,54 @@
+# Секреты и переменные окружения
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials.*
+
+# Зависимости
+node_modules/
+
+# Сборка и временные файлы
+dist/
+build/
+out/
+.cache/
+.tmp/
+tmp/
+temp/
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*.swo
+*~
+
+# Служебные файлы редакторов и инструментов
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.eslintcache
+.stylelintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.bak
+
+# Файлы операционных систем
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
