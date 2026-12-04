@@ -30,6 +30,7 @@ body {
     line-height: 1.6;
     color: var(--color-text);
     background: var(--color-light);
+    overflow-x: clip;
 }
 
 .container {
@@ -376,6 +377,14 @@ a {
 
 /* Адаптив */
 @media (max-width: 960px) {
+    .site-header__inner {
+        gap: 14px;
+    }
+
+    .logo__tagline {
+        white-space: normal;
+    }
+
     .hero__inner {
         grid-template-columns: 1fr;
         gap: 24px;
