@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://buzzfisher.github.io/webexpert/">
     <meta property="og:locale" content="ru_RU">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -132,8 +132,59 @@
 
         <section class="section" id="case">
             <div class="container">
-                <h2>Кейс: +20% к производительности команды = +100% к прибыли</h2>
-                <p class="section__placeholder">Раздел в разработке: расчёт пользы + интерактивный калькулятор инвестиций.</p>
+                <h2>Кейс: как +20% к результативности команды дают +78% к прибыли</h2>
+                <div class="case">
+                    <div class="case__block">
+                        <h3>Исходные данные</h3>
+                        <ul class="case__list">
+                            <li>компания 150 человек, выручка 250 млн ₽/год, чистая прибыль 45 млн ₽</li>
+                            <li>готова инвестировать в развитие 15 млн ₽: улучшения (средний риск) — 10 млн, прорывы (высокий риск) — 5 млн</li>
+                            <li>проблема: команда управления загружена в операционной деятельности и не готова запускать инициативы развития</li>
+                            <li>допущения: улучшения — ROI 100% за 24 мес., прорывы — ROI 500% за 36 мес.</li>
+                        </ul>
+                    </div>
+                    <div class="case__block">
+                        <h3>Что меняется с корпоративным трекингом</h3>
+                        <p>Результативность команды управления растёт на 20% — высвобождается управленческий ресурс для запуска инициатив развития.</p>
+                    </div>
+                    <div class="case__block">
+                        <h3>Эффект</h3>
+                        <ul class="case__list">
+                            <li>через 24 мес.: <b>+10 млн ₽</b> прибыли от улучшений (+22% к текущей)</li>
+                            <li>через 36 мес.: ещё <b>+25 млн ₽</b> от прорывов</li>
+                            <li>совокупно: <b>+35 млн ₽</b> — прибыль 80 млн ₽ вместо 45 млн (+78%)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="case__conclusion"><b>Вывод:</b> если бизнес упирается в потолок, инвестиции в команду и систему управления дают отдачу быстрее, чем поиск решений «снаружи».</p>
+                <a class="btn" href="#calculator">Рассчитать свой случай</a>
+
+                <div class="calculator" id="calculator">
+                    <h3>Калькулятор инвестиций в развитие</h3>
+                    <div class="calculator__grid">
+                        <div class="calculator__inputs">
+                            <label>Чистая прибыль в год, млн ₽
+                                <input type="number" id="calcProfit" value="45" min="0" step="1">
+                            </label>
+                            <label>Инвестиции в улучшения, млн ₽
+                                <input type="number" id="calcImprove" value="10" min="0" step="1">
+                            </label>
+                            <label>Инвестиции в прорывы, млн ₽
+                                <input type="number" id="calcBreak" value="5" min="0" step="1">
+                            </label>
+                            <label>Прирост результативности команды, %
+                                <input type="number" id="calcBoost" value="20" min="0" step="5">
+                            </label>
+                        </div>
+                        <div class="calculator__results">
+                            <p>Через 24 мес. (улучшения): <b id="resImprove">+10 млн ₽</b></p>
+                            <p>Через 36 мес. (прорывы): <b id="resBreak">+25 млн ₽</b></p>
+                            <p>Совокупный эффект: <b id="resTotal">+35 млн ₽</b></p>
+                            <p>Рост прибыли: <b id="resPercent">+78%</b></p>
+                        </div>
+                    </div>
+                    <p class="calculator__note">Допущения: улучшения — ROI 100% за 24 мес., прорывы — ROI 500% за 36 мес. При приросте результативности 20% компания запускает весь запланированный объём инициатив; при меньшем приросте эффект масштабируется пропорционально.</p>
+                </div>
             </div>
         </section>
 
@@ -193,6 +244,6 @@
         <button class="btn btn--small" id="cookieAccept">Принять</button>
     </div>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=2"></script>
 </body>
 </html>
