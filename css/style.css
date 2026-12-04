@@ -213,24 +213,23 @@ a {
 .hero {
     background: linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 100%);
     color: #fff;
-    padding: 110px 0 90px;
+    padding: 90px 0 0;
+    overflow: hidden;
 }
 
-.hero__badge {
-    display: inline-block;
-    padding: 8px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 999px;
-    font-size: 14px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.75);
-    margin-bottom: 28px;
+.hero__inner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: end;
+}
+
+.hero__content {
+    padding-bottom: 90px;
 }
 
 .hero__title {
-    font-size: 48px;
-    max-width: 820px;
+    font-size: 40px;
     margin-bottom: 20px;
 }
 
@@ -244,6 +243,14 @@ a {
     display: flex;
     gap: 16px;
     flex-wrap: wrap;
+}
+
+.hero__photo img {
+    display: block;
+    width: 100%;
+    max-width: 470px;
+    height: auto;
+    margin: 0 auto;
 }
 
 /* Секции */
@@ -369,6 +376,19 @@ a {
 
 /* Адаптив */
 @media (max-width: 960px) {
+    .hero__inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hero__content {
+        padding-bottom: 0;
+    }
+
+    .hero__photo img {
+        max-width: 320px;
+    }
+
     .hero__title {
         font-size: 36px;
     }
@@ -412,11 +432,15 @@ a {
 
 @media (max-width: 560px) {
     .hero {
-        padding: 70px 0 60px;
+        padding-top: 56px;
+    }
+
+    .hero__content {
+        padding-bottom: 56px;
     }
 
     .hero__title {
-        font-size: 29px;
+        font-size: 27px;
     }
 
     h2 {
