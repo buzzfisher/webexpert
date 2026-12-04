@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://buzzfisher.github.io/webexpert/sitemap.xml

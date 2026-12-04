@@ -14,3 +14,15 @@ nav.addEventListener('click', (event) => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+const cookieBanner = document.getElementById('cookieBanner');
+const cookieAccept = document.getElementById('cookieAccept');
+
+if (!localStorage.getItem('cookieConsent')) {
+    cookieBanner.hidden = false;
+}
+
+cookieAccept.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    cookieBanner.hidden = true;
+});
