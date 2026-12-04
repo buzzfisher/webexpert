@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
     <rect width="64" height="64" rx="14" fill="#1e1e1a"/>
-    <text x="32" y="40" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">ВР</text>
-    <rect x="18" y="47" width="28" height="5" rx="2.5" fill="#f04e23"/>
+    <g transform="translate(7 7) scale(0.5)" fill="none" stroke="#ffffff" stroke-width="7">
+        <path d="M58.7 28A25.5 25.5 0 0 1 75.1 56.4"/>
+        <path d="M66.4 71.5A25.5 25.5 0 0 1 33.6 71.5"/>
+        <path d="M24.9 56.4A25.5 25.5 0 0 1 41.3 28"/>
+        <circle cx="50" cy="26.5" r="9"/>
+        <circle cx="72.1" cy="64.75" r="9"/>
+        <circle cx="27.9" cy="64.75" r="9"/>
+    </g>
 </svg>

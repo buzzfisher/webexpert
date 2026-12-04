@@ -15,6 +15,13 @@ nav.addEventListener('click', (event) => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const header = document.querySelector('.site-header');
+const onHeaderScroll = () => {
+    header.classList.toggle('site-header--scrolled', window.scrollY > 10);
+};
+window.addEventListener('scroll', onHeaderScroll, { passive: true });
+onHeaderScroll();
+
 const cookieBanner = document.getElementById('cookieBanner');
 const cookieAccept = document.getElementById('cookieAccept');
 
