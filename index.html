@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://buzzfisher.github.io/webexpert/">
     <meta property="og:locale" content="ru_RU">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=10">
+    <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
             </a>
             <nav class="nav" id="nav">
                 <a href="#services">Услуги</a>
-                <a href="#blog">Блог</a>
+                <a href="#contacts">Контакты</a>
                 <div class="nav__contacts">
                     <a href="tel:88129990776">8 (812) 999 0 776</a>
                     <a href="https://t.me/managementlaboratoryrybakov" target="_blank" rel="noopener">Telegram</a>
@@ -63,7 +63,7 @@
                     <h1 class="hero__title">Бизнес-трекинг для собственников и&nbsp;топ-команд</h1>
                     <p class="hero__subtitle">Ускорение достижения бизнес-целей без резкого роста затрат. Потенциал увеличения результативности управления — от&nbsp;20% за&nbsp;2–3 месяца</p>
                     <div class="hero__actions">
-                        <a class="btn" href="#contacts">Записаться на диагностику</a>
+                        <a class="btn" href="#contacts" data-subject="Диагностическая сессия — бесплатно">Записаться на диагностику</a>
                     </div>
                 </div>
                 <div class="hero__photo">
@@ -97,7 +97,7 @@
                             <li>гипотезы о способах преодоления ограничения</li>
                             <li>план ближайших действий</li>
                         </ul>
-                        <a class="btn service__cta" href="#contacts">Записаться на сессию</a>
+                        <a class="btn service__cta" href="#contacts" data-subject="Диагностическая сессия — бесплатно">Записаться на сессию</a>
                     </article>
 
                     <article class="service">
@@ -118,7 +118,7 @@
                             <li>измеримый результат каждого спринта</li>
                             <li>затраты на трекинг окупаются в первые 2 мес.</li>
                         </ul>
-                        <a class="btn service__cta" href="#contacts">Заказать трекинг</a>
+                        <a class="btn service__cta" href="#contacts" data-subject="Бизнес-трекинг">Заказать трекинг</a>
                     </article>
 
                     <article class="service">
@@ -142,7 +142,7 @@
                             <li>качественное улучшение культуры управления с долгосрочным эффектом</li>
                             <li>рост результативности топ-команды — от 20% за 3 мес.</li>
                         </ul>
-                        <a class="btn service__cta" href="#contacts">Заказать корп. трекинг</a>
+                        <a class="btn service__cta" href="#contacts" data-subject="Корпоративный трекинг">Заказать корп. трекинг</a>
                     </article>
                 </div>
             </div>
@@ -183,43 +183,42 @@
             </div>
         </section>
 
-        <section class="section section--alt" id="reviews">
-            <div class="container">
-                <h2>Отзывы клиентов</h2>
-                <p class="section__placeholder">Раздел в разработке: 3–4 ключевых отзыва + остальные под катом.</p>
-            </div>
-        </section>
-
-        <section class="section section--dark" id="book">
-            <div class="container">
-                <h2>Книга «Управленческий хаос»</h2>
-                <p class="section__placeholder">Раздел в разработке: обложка, описание, бронирование экземпляра.</p>
-            </div>
-        </section>
-
-        <section class="section" id="quiz">
-            <div class="container">
-                <h2>Экспресс-оценка состояния организации</h2>
-                <p class="section__placeholder">Раздел в разработке: собственный квиз вместо Яндекс Форм — корректный на ПК и мобильных.</p>
-            </div>
-        </section>
-
-        <section class="section section--alt" id="blog">
-            <div class="container">
-                <h2>Блог</h2>
-                <p class="section__placeholder">Раздел в разработке: книги, статьи, посты, справочники.</p>
-            </div>
-        </section>
-
         <section class="section section--dark" id="contacts">
             <div class="container">
                 <h2>Свяжитесь со мной</h2>
-                <p>Василий Рыбаков — консультант по управлению, бизнес-трекер</p>
-                <p>
-                    <a class="site-header__phone" href="tel:88129990776">8 (812) 999 0 776</a><br>
-                    <a href="mailto:inbox@rybakov.expert">inbox@rybakov.expert</a>
-                </p>
-                <p class="section__placeholder">Раздел в разработке: форма заявки на бесплатную консультацию.</p>
+                <div class="contact">
+                    <div class="contact__info">
+                        <p class="contact__lead">Оставьте заявку — свяжусь с вами в ближайшее время. Или напишите напрямую:</p>
+                        <a class="contact__item" href="tel:88129990776">8 (812) 999 0 776</a>
+                        <a class="contact__item" href="mailto:inbox@rybakov.expert">inbox@rybakov.expert</a>
+                        <a class="contact__item" href="https://t.me/managementlaboratoryrybakov" target="_blank" rel="noopener">Написать в Telegram</a>
+                    </div>
+                    <form class="form" id="leadForm" novalidate>
+                        <label class="form__field">Тема обращения
+                            <select id="leadSubject" name="Тема" required>
+                                <option>Диагностическая сессия — бесплатно</option>
+                                <option>Бизнес-трекинг</option>
+                                <option>Корпоративный трекинг</option>
+                                <option>Другое</option>
+                            </select>
+                        </label>
+                        <label class="form__field">Имя
+                            <input type="text" name="Имя" required autocomplete="name">
+                        </label>
+                        <label class="form__field">Телефон или e-mail
+                            <input type="text" name="Контакт" required autocomplete="tel">
+                        </label>
+                        <label class="form__field">Комментарий
+                            <textarea name="Комментарий" rows="3"></textarea>
+                        </label>
+                        <label class="form__consent">
+                            <input type="checkbox" required>
+                            <span>Соглашаюсь с <a href="privacy.html">политикой конфиденциальности</a></span>
+                        </label>
+                        <button class="btn" type="submit">Отправить заявку</button>
+                        <p class="form__status" id="formStatus" role="status"></p>
+                    </form>
+                </div>
             </div>
         </section>
 
@@ -229,7 +228,7 @@
         <div class="container site-footer__inner">
             <p>© <span id="year">2026</span> Василий Рыбаков. Все права защищены.</p>
             <p class="site-footer__links">
-                <a href="#">Политика конфиденциальности</a> · <a href="#">Пользовательское соглашение</a>
+                <a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Пользовательское соглашение</a> · <a href="offer.html">Оферта</a>
             </p>
         </div>
     </footer>
@@ -334,6 +333,6 @@
         </div>
     </div>
 
-    <script src="js/main.js?v=4"></script>
+    <script src="js/main.js?v=5"></script>
 </body>
 </html>

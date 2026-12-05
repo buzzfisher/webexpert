@@ -151,3 +151,58 @@ if ('IntersectionObserver' in window) {
 
     revealTargets.forEach((target) => revealObserver.observe(target));
 }
+
+const FORM_ENDPOINT = '';
+
+const leadForm = document.getElementById('leadForm');
+
+if (leadForm) {
+    const subjectSelect = document.getElementById('leadSubject');
+    const status = document.getElementById('formStatus');
+
+    document.querySelectorAll('[data-subject]').forEach((button) => {
+        button.addEventListener('click', () => {
+            subjectSelect.value = button.dataset.subject;
+        });
+    });
+
+    leadForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        status.className = 'form__status';
+
+        if (!leadForm.checkValidity()) {
+            leadForm.reportValidity();
+            return;
+        }
+
+        if (!FORM_ENDPOINT) {
+            status.textContent = 'Форма настраивается. Напишите напрямую: inbox@rybakov.expert или в Telegram.';
+            status.classList.add('form__status--error');
+            return;
+        }
+
+        const submitButton = leadForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+
+        try {
+            const response = await fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                body: new FormData(leadForm),
+                headers: { Accept: 'application/json' },
+            });
+
+            if (response.ok) {
+                leadForm.reset();
+                status.textContent = 'Заявка отправлена. Свяжусь с вами в ближайшее время.';
+                status.classList.add('form__status--ok');
+            } else {
+                throw new Error('Request failed');
+            }
+        } catch {
+            status.textContent = 'Не удалось отправить. Напишите напрямую: inbox@rybakov.expert или в Telegram.';
+            status.classList.add('form__status--error');
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+}
