@@ -369,9 +369,9 @@ a {
 /* Кейс */
 .case {
     display: grid;
-    grid-template-columns: 1fr 1.2fr 1fr;
+    grid-template-columns: 1.15fr 1fr 1fr;
     gap: 28px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .case__intro {
@@ -459,12 +459,12 @@ a {
 .modal__dialog {
     position: relative;
     width: min(900px, 100%);
-    max-height: calc(100vh - 40px);
+    max-height: calc(100vh - 32px);
     overflow-y: auto;
     background: #262622;
     color: #fff;
     border-radius: var(--radius);
-    padding: 36px 32px;
+    padding: 28px;
 }
 
 .modal__close {
@@ -487,14 +487,14 @@ a {
 }
 
 .modal__dialog h3 {
-    font-size: 26px;
-    margin-bottom: 4px;
+    font-size: 23px;
+    margin-bottom: 2px;
 }
 
 .modal__subtitle {
     color: rgba(255, 255, 255, 0.6);
-    font-size: 15px;
-    margin-bottom: 28px;
+    font-size: 14px;
+    margin-bottom: 20px;
 }
 
 body.modal-open {
@@ -507,18 +507,18 @@ body.modal-open {
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--color-accent);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .calc__params {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    margin-bottom: 28px;
+    gap: 24px;
+    margin-bottom: 20px;
 }
 
 .calc__field {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
 }
 
 .calc__label {
@@ -544,38 +544,49 @@ body.modal-open {
 .calc__total {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 16px;
     flex-wrap: wrap;
     background: rgba(255, 255, 255, 0.05);
-    padding: 16px 20px;
+    padding: 12px 18px;
     border-radius: 12px;
-    margin-bottom: 14px;
-    font-size: 15px;
+    margin-bottom: 12px;
+    font-size: 14.5px;
     color: rgba(255, 255, 255, 0.75);
 }
 
-.calc__total b {
+.calc__total-nums b {
     font-size: 22px;
     color: var(--color-accent);
     margin-left: 14px;
 }
 
-.calc__total .calc__total-pct {
+.calc__total-nums .calc__total-pct {
     color: #fff;
+}
+
+.calc__total-invested {
+    display: block;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 4px;
+}
+
+.calc__total-invested b {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
 }
 
 .calc__cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 10px;
 }
 
 .calc__card {
     background: rgba(255, 255, 255, 0.05);
     border-radius: 12px;
-    padding: 16px;
+    padding: 14px 16px;
 }
 
 .calc__card-title {
@@ -588,13 +599,13 @@ body.modal-open {
 .calc__card-sub {
     font-size: 12px;
     color: rgba(255, 255, 255, 0.4);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .calc__card-value {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
 .calc__card-value--accent {
@@ -602,6 +613,20 @@ body.modal-open {
 }
 
 .calc__card-value--green {
+    color: #4cd68a;
+}
+
+.calc__card-extra {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 8px;
+}
+
+.accent-text {
+    color: var(--color-accent);
+}
+
+.green-text {
     color: #4cd68a;
 }
 
@@ -622,47 +647,17 @@ body.modal-open {
     background: #2e9e63;
 }
 
-.calc__extra {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-.calc__extra div {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.55);
-}
-
-.calc__extra b {
-    font-size: 17px;
-    color: #fff;
-}
-
-.calc__extra b.accent {
-    color: var(--color-accent);
-}
-
-.calc__extra b.green {
-    color: #4cd68a;
-}
-
 .calc__chart-wrap {
-    margin-top: 28px;
+    margin-top: 20px;
 }
 
 .calc__legend {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
-    font-size: 13px;
+    font-size: 12.5px;
     color: rgba(255, 255, 255, 0.65);
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 .dot {
@@ -694,7 +689,7 @@ body.modal-open {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 200px;
+    height: 160px;
     font-size: 11px;
     color: rgba(255, 255, 255, 0.45);
     text-align: right;
@@ -709,7 +704,7 @@ body.modal-open {
     display: flex;
     align-items: flex-end;
     gap: 10px;
-    height: 200px;
+    height: 160px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
@@ -757,8 +752,8 @@ body.modal-open {
 }
 
 .calc__note {
-    margin-top: 24px;
-    font-size: 13px;
+    margin-top: 16px;
+    font-size: 12.5px;
     color: rgba(255, 255, 255, 0.5);
 }
 
@@ -851,8 +846,7 @@ body.modal-open {
 
     .case,
     .calc__params,
-    .calc__cards,
-    .calc__extra {
+    .calc__cards {
         grid-template-columns: 1fr;
     }
 

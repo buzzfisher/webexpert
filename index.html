@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://buzzfisher.github.io/webexpert/">
     <meta property="og:locale" content="ru_RU">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -159,7 +159,7 @@
                     </div>
                     <div class="case__aside">
                         <p class="case__conclusion"><b>Вывод:</b> если бизнес упирается в потолок, инвестиции в команду и систему управления дают отдачу быстрее, чем поиск решений «снаружи».</p>
-                        <button class="btn" id="openCalculator" type="button">Рассчитать свой случай</button>
+                        <button class="btn" id="openCalculator" type="button">Калькулятор инвестиций</button>
                     </div>
                 </div>
             </div>
@@ -266,8 +266,11 @@
 
             <p class="calc__group-title">Результаты расчёта</p>
             <div class="calc__total">
-                <span>Совокупный рост прибыли за 36 мес.</span>
-                <span><b id="resTotal">+35 млн ₽</b><b class="calc__total-pct" id="resPercent">+78%</b></span>
+                <div class="calc__total-info">
+                    <span>Совокупный рост прибыли за 36 мес.</span>
+                    <span class="calc__total-invested">Всего инвестировано: <b id="extraInvested">15 млн ₽</b></span>
+                </div>
+                <div class="calc__total-nums"><b id="resTotal">+35 млн ₽</b><b class="calc__total-pct" id="resPercent">+78%</b></div>
             </div>
             <div class="calc__cards">
                 <div class="calc__card">
@@ -280,19 +283,16 @@
                     <p class="calc__card-title">Улучшения</p>
                     <p class="calc__card-sub">Через 24 мес.</p>
                     <p class="calc__card-value calc__card-value--accent" id="cardImprove">55 млн ₽</p>
+                    <p class="calc__card-extra">доп. <b class="accent-text" id="extraImprove">+10 млн ₽</b></p>
                     <span class="calc__tag calc__tag--accent" id="tagImprove">+22%</span>
                 </div>
                 <div class="calc__card">
                     <p class="calc__card-title">Прорывы</p>
                     <p class="calc__card-sub">Через 36 мес.</p>
                     <p class="calc__card-value calc__card-value--green" id="cardBreak">80 млн ₽</p>
+                    <p class="calc__card-extra">доп. <b class="green-text" id="extraBreak">+25 млн ₽</b></p>
                     <span class="calc__tag calc__tag--green" id="tagBreak">+78%</span>
                 </div>
-            </div>
-            <div class="calc__extra">
-                <div>Доп. прибыль (улучшения)<b class="accent" id="extraImprove">+10 млн ₽</b></div>
-                <div>Доп. прибыль (прорывы)<b class="green" id="extraBreak">+25 млн ₽</b></div>
-                <div>Всего инвестировано<b id="extraInvested">15 млн ₽</b></div>
             </div>
 
             <div class="calc__chart-wrap">
