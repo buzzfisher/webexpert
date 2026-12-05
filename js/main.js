@@ -34,37 +34,101 @@ cookieAccept.addEventListener('click', () => {
     cookieBanner.hidden = true;
 });
 
-const calculator = document.getElementById('calculator');
+const calcModal = document.getElementById('calcModal');
 
-if (calculator) {
-    const fields = ['calcProfit', 'calcImprove', 'calcBreak', 'calcBoost']
-        .map((id) => document.getElementById(id));
-    const out = {
-        improve: document.getElementById('resImprove'),
-        brk: document.getElementById('resBreak'),
-        total: document.getElementById('resTotal'),
-        percent: document.getElementById('resPercent'),
+if (calcModal) {
+    const openBtn = document.getElementById('openCalculator');
+    const ids = ['calcRevenue', 'calcProfit', 'calcImprove', 'calcRoiImprove', 'calcBreak', 'calcRoiBreak'];
+    const inputs = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+    const el = (id) => document.getElementById(id);
+
+    const MONTHS = [0, 6, 12, 18, 24, 30, 36];
+
+    const fmt = (value) => Math.round(value).toLocaleString('ru-RU');
+    const fmtSign = (value) => (value > 0 ? '+' : '') + fmt(value);
+
+    const openModal = () => {
+        calcModal.hidden = false;
+        document.body.classList.add('modal-open');
     };
 
-    const format = (value) => {
-        const rounded = Math.round(value);
-        return (rounded > 0 ? '+' : '') + rounded.toLocaleString('ru-RU');
+    const closeModal = () => {
+        calcModal.hidden = true;
+        document.body.classList.remove('modal-open');
+    };
+
+    openBtn.addEventListener('click', openModal);
+
+    calcModal.querySelectorAll('[data-close]').forEach((node) => {
+        node.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !calcModal.hidden) {
+            closeModal();
+        }
+    });
+
+    const renderChart = (profit, effectImprove, effectBreak) => {
+        const maxTotal = profit + effectImprove + effectBreak;
+        const scaleMax = Math.max(maxTotal, 1);
+
+        el('calcYaxis').innerHTML = [1, 0.75, 0.5, 0.25, 0]
+            .map((k) => `<span>${fmt(scaleMax * k)}</span>`)
+            .join('');
+
+        el('calcBars').innerHTML = MONTHS.map((month) => {
+            const improve = effectImprove * Math.min(month / 24, 1);
+            const brk = effectBreak * Math.max(0, (month - 24) / 12);
+            const pct = (v) => (v / scaleMax) * 100;
+            return `<div class="calc__bar">
+                <div class="calc__seg calc__seg--base" style="height:${pct(profit)}%"></div>
+                <div class="calc__seg calc__seg--improve" style="height:${pct(improve)}%"></div>
+                <div class="calc__seg calc__seg--break" style="height:${pct(brk)}%"></div>
+            </div>`;
+        }).join('');
+
+        el('calcMonths').innerHTML = MONTHS.map((m) => `<span>${m}</span>`).join('');
     };
 
     const recalculate = () => {
-        const [profit, improve, brk, boost] = fields.map((f) => parseFloat(f.value) || 0);
-        const factor = boost / 20;
-        const effectImprove = improve * factor;
-        const effectBreak = brk * 5 * factor;
-        const total = effectImprove + effectBreak;
-        const percent = profit > 0 ? Math.round((total / profit) * 100) : 0;
+        const revenue = parseFloat(inputs.calcRevenue.value) || 0;
+        const profit = parseFloat(inputs.calcProfit.value) || 0;
+        const improve = parseFloat(inputs.calcImprove.value) || 0;
+        const roiImprove = parseFloat(inputs.calcRoiImprove.value) || 0;
+        const brk = parseFloat(inputs.calcBreak.value) || 0;
+        const roiBreak = parseFloat(inputs.calcRoiBreak.value) || 0;
 
-        out.improve.textContent = `${format(effectImprove)} млн ₽`;
-        out.brk.textContent = `${format(effectBreak)} млн ₽`;
-        out.total.textContent = `${format(total)} млн ₽`;
-        out.percent.textContent = `+${percent}%`;
+        const effectImprove = improve * roiImprove / 100;
+        const effectBreak = brk * roiBreak / 100;
+        const total = effectImprove + effectBreak;
+        const invested = improve + brk;
+        const margin = revenue > 0 ? Math.round((profit / revenue) * 100) : 0;
+        const pctImprove = profit > 0 ? Math.round((effectImprove / profit) * 100) : 0;
+        const pctTotal = profit > 0 ? Math.round((total / profit) * 100) : 0;
+
+        el('valRevenue').textContent = `${fmt(revenue)} млн ₽`;
+        el('valProfit').textContent = `${fmt(profit)} млн ₽`;
+        el('valMargin').textContent = `${margin}%`;
+        el('valImprove').textContent = `${fmt(improve)} млн ₽`;
+        el('valRoiImprove').textContent = `${fmt(roiImprove)}%`;
+        el('valBreak').textContent = `${fmt(brk)} млн ₽`;
+        el('valRoiBreak').textContent = `${fmt(roiBreak)}%`;
+
+        el('resTotal').textContent = `${fmtSign(total)} млн ₽`;
+        el('resPercent').textContent = `+${pctTotal}%`;
+        el('cardNow').textContent = `${fmt(profit)} млн ₽`;
+        el('cardImprove').textContent = `${fmt(profit + effectImprove)} млн ₽`;
+        el('tagImprove').textContent = `+${pctImprove}%`;
+        el('cardBreak').textContent = `${fmt(profit + total)} млн ₽`;
+        el('tagBreak').textContent = `+${pctTotal}%`;
+        el('extraImprove').textContent = `${fmtSign(effectImprove)} млн ₽`;
+        el('extraBreak').textContent = `${fmtSign(effectBreak)} млн ₽`;
+        el('extraInvested').textContent = `${fmt(invested)} млн ₽`;
+
+        renderChart(profit, effectImprove, effectBreak);
     };
 
-    fields.forEach((field) => field.addEventListener('input', recalculate));
+    Object.values(inputs).forEach((input) => input.addEventListener('input', recalculate));
     recalculate();
 }

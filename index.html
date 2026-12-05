@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://buzzfisher.github.io/webexpert/">
     <meta property="og:locale" content="ru_RU">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -133,21 +133,21 @@
         <section class="section" id="case">
             <div class="container">
                 <h2>Кейс: как +20% к результативности команды дают +78% к прибыли</h2>
-                <div class="case">
-                    <div class="case__block">
-                        <h3>Исходные данные</h3>
-                        <ul class="case__list">
-                            <li>компания 150 человек, выручка 250 млн ₽/год, чистая прибыль 45 млн ₽</li>
-                            <li>готова инвестировать в развитие 15 млн ₽: улучшения (средний риск) — 10 млн, прорывы (высокий риск) — 5 млн</li>
-                            <li>проблема: команда управления загружена в операционной деятельности и не готова запускать инициативы развития</li>
-                            <li>допущения: улучшения — ROI 100% за 24 мес., прорывы — ROI 500% за 36 мес.</li>
-                        </ul>
-                    </div>
-                    <div class="case__block">
+                <div class="case__intro">
+                    <h3>Исходные данные</h3>
+                    <ul class="case__list">
+                        <li>компания 150 человек, выручка 250 млн ₽/год, чистая прибыль 45 млн ₽</li>
+                        <li>готова инвестировать в развитие 15 млн ₽: улучшения (средний риск) — 10 млн, прорывы (высокий риск) — 5 млн</li>
+                        <li>проблема: команда управления загружена в операционной деятельности и не готова запускать инициативы развития</li>
+                        <li>допущения: улучшения — ROI 100% за 24 мес., прорывы — ROI 500% за 36 мес.</li>
+                    </ul>
+                </div>
+                <div class="case__card">
+                    <div class="case__col">
                         <h3>Что меняется с корпоративным трекингом</h3>
                         <p>Результативность команды управления растёт на 20% — высвобождается управленческий ресурс для запуска инициатив развития.</p>
                     </div>
-                    <div class="case__block">
+                    <div class="case__col">
                         <h3>Эффект</h3>
                         <ul class="case__list">
                             <li>через 24 мес.: <b>+10 млн ₽</b> прибыли от улучшений (+22% к текущей)</li>
@@ -156,34 +156,9 @@
                         </ul>
                     </div>
                 </div>
-                <p class="case__conclusion"><b>Вывод:</b> если бизнес упирается в потолок, инвестиции в команду и систему управления дают отдачу быстрее, чем поиск решений «снаружи».</p>
-                <a class="btn" href="#calculator">Рассчитать свой случай</a>
-
-                <div class="calculator" id="calculator">
-                    <h3>Калькулятор инвестиций в развитие</h3>
-                    <div class="calculator__grid">
-                        <div class="calculator__inputs">
-                            <label>Чистая прибыль в год, млн ₽
-                                <input type="number" id="calcProfit" value="45" min="0" step="1">
-                            </label>
-                            <label>Инвестиции в улучшения, млн ₽
-                                <input type="number" id="calcImprove" value="10" min="0" step="1">
-                            </label>
-                            <label>Инвестиции в прорывы, млн ₽
-                                <input type="number" id="calcBreak" value="5" min="0" step="1">
-                            </label>
-                            <label>Прирост результативности команды, %
-                                <input type="number" id="calcBoost" value="20" min="0" step="5">
-                            </label>
-                        </div>
-                        <div class="calculator__results">
-                            <p>Через 24 мес. (улучшения): <b id="resImprove">+10 млн ₽</b></p>
-                            <p>Через 36 мес. (прорывы): <b id="resBreak">+25 млн ₽</b></p>
-                            <p>Совокупный эффект: <b id="resTotal">+35 млн ₽</b></p>
-                            <p>Рост прибыли: <b id="resPercent">+78%</b></p>
-                        </div>
-                    </div>
-                    <p class="calculator__note">Допущения: улучшения — ROI 100% за 24 мес., прорывы — ROI 500% за 36 мес. При приросте результативности 20% компания запускает весь запланированный объём инициатив; при меньшем приросте эффект масштабируется пропорционально.</p>
+                <div class="case__footer">
+                    <p class="case__conclusion"><b>Вывод:</b> если бизнес упирается в потолок, инвестиции в команду и систему управления дают отдачу быстрее, чем поиск решений «снаружи».</p>
+                    <button class="btn" id="openCalculator" type="button">Рассчитать свой случай</button>
                 </div>
             </div>
         </section>
@@ -244,6 +219,101 @@
         <button class="btn btn--small" id="cookieAccept">Принять</button>
     </div>
 
-    <script src="js/main.js?v=2"></script>
+    <div class="modal" id="calcModal" hidden>
+        <div class="modal__overlay" data-close></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="calcTitle">
+            <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+            <h3 id="calcTitle">ROI-калькулятор</h3>
+            <p class="modal__subtitle">Инвестиции в развитие системы управления</p>
+
+            <div class="calc__params">
+                <div class="calc__group">
+                    <p class="calc__group-title">Параметры компании</p>
+                    <div class="calc__field">
+                        <div class="calc__label">Годовая выручка <output id="valRevenue">250 млн ₽</output></div>
+                        <input type="range" id="calcRevenue" min="50" max="1000" step="10" value="250">
+                    </div>
+                    <div class="calc__field">
+                        <div class="calc__label">Чистая прибыль <output id="valProfit">45 млн ₽</output></div>
+                        <input type="range" id="calcProfit" min="5" max="500" step="5" value="45">
+                    </div>
+                    <div class="calc__field">
+                        <div class="calc__label">Маржа прибыли <output id="valMargin">18%</output></div>
+                    </div>
+                </div>
+                <div class="calc__group">
+                    <p class="calc__group-title">Параметры инвестиций</p>
+                    <div class="calc__field">
+                        <div class="calc__label">Инвестиции в улучшения <output id="valImprove">10 млн ₽</output></div>
+                        <input type="range" id="calcImprove" min="0" max="50" step="1" value="10">
+                    </div>
+                    <div class="calc__field">
+                        <div class="calc__label">ROI улучшений <output id="valRoiImprove">100%</output></div>
+                        <input type="range" id="calcRoiImprove" min="0" max="300" step="10" value="100">
+                    </div>
+                    <div class="calc__field">
+                        <div class="calc__label">Инвестиции в прорывы <output id="valBreak">5 млн ₽</output></div>
+                        <input type="range" id="calcBreak" min="0" max="50" step="1" value="5">
+                    </div>
+                    <div class="calc__field">
+                        <div class="calc__label">ROI прорывов <output id="valRoiBreak">500%</output></div>
+                        <input type="range" id="calcRoiBreak" min="0" max="1000" step="50" value="500">
+                    </div>
+                </div>
+            </div>
+
+            <p class="calc__group-title">Результаты расчёта</p>
+            <div class="calc__total">
+                <span>Совокупный рост прибыли за 36 мес.</span>
+                <span><b id="resTotal">+35 млн ₽</b><b class="calc__total-pct" id="resPercent">+78%</b></span>
+            </div>
+            <div class="calc__cards">
+                <div class="calc__card">
+                    <p class="calc__card-title">Сейчас</p>
+                    <p class="calc__card-sub">Точка отсчёта</p>
+                    <p class="calc__card-value" id="cardNow">45 млн ₽</p>
+                    <span class="calc__tag">Базовая прибыль</span>
+                </div>
+                <div class="calc__card">
+                    <p class="calc__card-title">Улучшения</p>
+                    <p class="calc__card-sub">Через 24 мес.</p>
+                    <p class="calc__card-value calc__card-value--accent" id="cardImprove">55 млн ₽</p>
+                    <span class="calc__tag calc__tag--accent" id="tagImprove">+22%</span>
+                </div>
+                <div class="calc__card">
+                    <p class="calc__card-title">Прорывы</p>
+                    <p class="calc__card-sub">Через 36 мес.</p>
+                    <p class="calc__card-value calc__card-value--green" id="cardBreak">80 млн ₽</p>
+                    <span class="calc__tag calc__tag--green" id="tagBreak">+78%</span>
+                </div>
+            </div>
+            <div class="calc__extra">
+                <div>Доп. прибыль (улучшения)<b class="accent" id="extraImprove">+10 млн ₽</b></div>
+                <div>Доп. прибыль (прорывы)<b class="green" id="extraBreak">+25 млн ₽</b></div>
+                <div>Всего инвестировано<b id="extraInvested">15 млн ₽</b></div>
+            </div>
+
+            <div class="calc__chart-wrap">
+                <p class="calc__group-title">Динамика чистой прибыли, млн ₽</p>
+                <div class="calc__legend">
+                    <span><i class="dot dot--base"></i>Базовая прибыль</span>
+                    <span><i class="dot dot--improve"></i>Плюс улучшения</span>
+                    <span><i class="dot dot--break"></i>Плюс прорывы</span>
+                </div>
+                <div class="calc__chart">
+                    <div class="calc__yaxis" id="calcYaxis"></div>
+                    <div class="calc__bars-area">
+                        <div class="calc__bars" id="calcBars"></div>
+                        <div class="calc__months" id="calcMonths"></div>
+                    </div>
+                </div>
+                <p class="calc__axis">Месяцы</p>
+            </div>
+
+            <p class="calc__note">Расчёты носят иллюстративный характер. ROI = доп. прибыль ÷ инвестиции × 100%. Пример основан на кейсе модернизации системы управления.</p>
+        </div>
+    </div>
+
+    <script src="js/main.js?v=3"></script>
 </body>
 </html>
