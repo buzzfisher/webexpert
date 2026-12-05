@@ -367,9 +367,11 @@ a {
 }
 
 /* Кейс */
-.case__intro {
-    max-width: 780px;
-    margin-bottom: 28px;
+.case {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 28px;
+    align-items: start;
 }
 
 .case__intro h3,
@@ -399,30 +401,27 @@ a {
 }
 
 .case__card {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
     padding: 32px 28px;
     background: #fff;
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
-    margin-bottom: 28px;
 }
 
 .case__col p {
     font-size: 16px;
 }
 
-.case__footer {
+.case__aside {
     display: flex;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
 }
 
 .case__conclusion {
-    flex: 1;
-    min-width: 280px;
     padding: 20px 24px;
     background: var(--color-alt);
     border-radius: var(--radius);
@@ -843,16 +842,11 @@ body.modal-open {
         grid-template-columns: 1fr;
     }
 
-    .case__card,
+    .case,
     .calc__params,
     .calc__cards,
     .calc__extra {
         grid-template-columns: 1fr;
-    }
-
-    .case__footer {
-        flex-direction: column;
-        align-items: stretch;
     }
 
     .nav,
