@@ -215,8 +215,7 @@ a {
 /* Первый экран */
 .hero {
     position: relative;
-    background: url("../img/hero-path.svg") no-repeat center bottom / clamp(700px, 85%, 1100px) auto,
-        linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 100%);
+    background: linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 100%);
     color: #fff;
     padding: 90px 0 0;
     overflow: hidden;
@@ -272,10 +271,6 @@ a {
 .section--dark {
     background: var(--color-dark);
     color: #fff;
-    background-image: url("../img/motif.svg");
-    background-repeat: no-repeat;
-    background-position: right -120px bottom -140px;
-    background-size: 480px;
 }
 
 .section__placeholder {
