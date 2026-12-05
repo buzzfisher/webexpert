@@ -132,3 +132,22 @@ if (calcModal) {
     Object.values(inputs).forEach((input) => input.addEventListener('input', recalculate));
     recalculate();
 }
+
+if ('IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll(
+        '.section h2, .section__lead, .service, .case__intro, .case__card, .case__aside'
+    );
+
+    revealTargets.forEach((target) => target.classList.add('reveal'));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal--visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    revealTargets.forEach((target) => revealObserver.observe(target));
+}

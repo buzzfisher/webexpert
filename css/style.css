@@ -214,13 +214,24 @@ a {
 
 /* Первый экран */
 .hero {
+    position: relative;
     background: linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 100%);
     color: #fff;
     padding: 90px 0 0;
     overflow: hidden;
 }
 
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
 .hero__inner {
+    position: relative;
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     gap: 48px;
@@ -269,6 +280,10 @@ a {
 .section--dark {
     background: var(--color-dark);
     color: #fff;
+    background-image: url("../img/motif.svg");
+    background-repeat: no-repeat;
+    background-position: right -140px top -100px;
+    background-size: 540px;
 }
 
 .section__placeholder {
@@ -314,6 +329,16 @@ a {
     gap: 6px;
 }
 
+.service__icon {
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    background: rgba(240, 78, 35, 0.14);
+    border-radius: 12px;
+    color: var(--color-accent);
+    margin-bottom: 6px;
+}
+
 .service h3 {
     font-size: 22px;
 }
@@ -350,15 +375,19 @@ a {
 
 .service__list li {
     position: relative;
-    padding-left: 24px;
+    padding-left: 26px;
 }
 
 .service__list li::before {
-    content: "✓";
+    content: "";
     position: absolute;
     left: 0;
-    color: var(--color-accent);
-    font-weight: 700;
+    top: 3px;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23f04e23' stroke-width='1.5'/%3E%3Cpath d='M5 8.2l2 2 4-4.4' fill='none' stroke='%23f04e23' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
 }
 
 .service__cta {
@@ -755,6 +784,26 @@ body.modal-open {
     margin-top: 16px;
     font-size: 12.5px;
     color: rgba(255, 255, 255, 0.5);
+}
+
+/* Появление при скролле */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.reveal--visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 /* Подвал */
