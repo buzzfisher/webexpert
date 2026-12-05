@@ -215,19 +215,11 @@ a {
 /* Первый экран */
 .hero {
     position: relative;
-    background: linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 100%);
+    background: url("../img/hero-path.svg") no-repeat center bottom / clamp(700px, 85%, 1100px) auto,
+        linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 100%);
     color: #fff;
     padding: 90px 0 0;
     overflow: hidden;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px);
-    background-size: 24px 24px;
-    pointer-events: none;
 }
 
 .hero__inner {
@@ -282,8 +274,8 @@ a {
     color: #fff;
     background-image: url("../img/motif.svg");
     background-repeat: no-repeat;
-    background-position: right -140px top -100px;
-    background-size: 540px;
+    background-position: right -120px bottom -140px;
+    background-size: 480px;
 }
 
 .section__placeholder {
