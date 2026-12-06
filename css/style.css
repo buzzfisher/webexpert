@@ -217,7 +217,8 @@ img {
 
 /* Первый экран */
 .hero {
-    background: linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 100%);
+    background: url("../img/hero-grid.svg") no-repeat center / cover,
+        linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 100%);
     color: #fff;
     padding: 88px 0 0;
     overflow: hidden;
