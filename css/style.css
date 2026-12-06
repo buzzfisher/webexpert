@@ -251,6 +251,7 @@ img {
     display: flex;
     gap: 16px;
     flex-wrap: wrap;
+    justify-content: center;
 }
 
 .hero__photo img {
@@ -610,15 +611,19 @@ img {
 
     .hero__inner {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 28px;
     }
 
     .hero__content {
-        padding-bottom: 0;
+        padding-bottom: 64px;
+    }
+
+    .hero__photo {
+        order: -1;
     }
 
     .hero__photo img {
-        max-width: 320px;
+        max-width: 200px;
     }
 
     .hero__title {
