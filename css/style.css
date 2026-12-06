@@ -361,6 +361,7 @@ img {
     gap: 8px;
     font-size: 15px;
     color: rgba(255, 255, 255, 0.8);
+    flex-grow: 1;
 }
 
 .service__list li {
@@ -381,7 +382,7 @@ img {
 }
 
 .service__cta {
-    margin-top: auto;
+    margin-top: 18px;
     align-self: center;
 }
 
