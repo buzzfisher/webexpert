@@ -298,8 +298,7 @@ img {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
-    align-items: start;
-    max-width: 920px;
+    align-items: stretch;
 }
 
 .service {
@@ -382,8 +381,8 @@ img {
 }
 
 .service__cta {
-    margin-top: 8px;
-    align-self: flex-start;
+    margin-top: auto;
+    align-self: center;
 }
 
 /* Контакты и форма */
