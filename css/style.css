@@ -273,7 +273,7 @@ img {
     bottom: 0;
     right: 6%;
     display: block;
-    height: 113%;
+    height: 92%;
     width: auto;
     max-width: none;
 }
@@ -672,7 +672,7 @@ img {
         bottom: 0;
         left: 50%;
         transform: translateX(-50%);
-        height: 112%;
+        height: 100%;
         width: auto;
         max-width: none;
     }
