@@ -8,9 +8,9 @@
     <rect width="1600" height="900" fill="url(#grid)"/>
 
     <path d="M60 838H300Q320 838 320 818V732Q320 712 340 712H555Q575 712 575 692V475Q575 455 595 455H1065Q1085 455 1085 435V220Q1085 200 1105 200H1450"
-          stroke="#f04e23" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>
+          stroke="#f04e23" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
 
-    <g stroke="#f04e23" stroke-opacity="0.75" stroke-width="2.5">
+    <g stroke="#f04e23" stroke-opacity="0.45" stroke-width="2.5">
         <circle cx="300" cy="838" r="8"/>
         <circle cx="340" cy="712" r="8"/>
         <circle cx="555" cy="712" r="8"/>
@@ -18,7 +18,7 @@
         <circle cx="1065" cy="455" r="8"/>
         <circle cx="1105" cy="200" r="8"/>
     </g>
-    <g fill="#f04e23" fill-opacity="0.75">
+    <g fill="#f04e23" fill-opacity="0.45">
         <circle cx="300" cy="838" r="3"/>
         <circle cx="340" cy="712" r="3"/>
         <circle cx="555" cy="712" r="3"/>
@@ -27,9 +27,9 @@
         <circle cx="1105" cy="200" r="3"/>
     </g>
 
-    <circle cx="60" cy="838" r="6" fill="#f04e23" fill-opacity="0.85"/>
+    <circle cx="60" cy="838" r="6" fill="#f04e23" fill-opacity="0.55"/>
 
-    <g stroke="#f04e23" stroke-opacity="0.9" stroke-width="3">
+    <g stroke="#f04e23" stroke-opacity="0.55" stroke-width="3">
         <circle cx="1470" cy="200" r="19"/>
         <circle cx="1470" cy="200" r="8"/>
     </g>
