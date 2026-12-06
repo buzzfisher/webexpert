@@ -296,9 +296,10 @@ img {
 /* Услуги / форматы */
 .services {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
     align-items: start;
+    max-width: 920px;
 }
 
 .service {
@@ -311,14 +312,21 @@ img {
     border-radius: var(--radius);
 }
 
+.service__top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 6px;
+}
+
 .service__icon {
-    width: 46px;
-    height: 46px;
-    padding: 10px;
+    width: 56px;
+    height: 56px;
+    padding: 12px;
     background: rgba(240, 78, 35, 0.16);
-    border-radius: 12px;
+    border-radius: 14px;
     color: var(--color-accent);
-    margin-bottom: 4px;
+    flex-shrink: 0;
 }
 
 .service h3 {
