@@ -107,3 +107,24 @@ if (leadForm) {
         }
     });
 }
+
+const heroContent = document.querySelector('.hero__content');
+const heroPhoto = document.querySelector('.hero__photo');
+
+const syncHeroPhoto = () => {
+    if (!heroContent || !heroPhoto) {
+        return;
+    }
+    if (window.innerWidth <= 960) {
+        heroPhoto.style.height = `${heroContent.offsetHeight}px`;
+    } else {
+        heroPhoto.style.height = '';
+    }
+};
+
+window.addEventListener('resize', syncHeroPhoto);
+window.addEventListener('load', syncHeroPhoto);
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncHeroPhoto);
+}
+syncHeroPhoto();
