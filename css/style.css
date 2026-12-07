@@ -271,7 +271,8 @@ img {
 .hero__photo img {
     position: absolute;
     bottom: 0;
-    right: max(24px, calc((100% - 1160px) / 2 + 24px));
+    left: 50%;
+    transform: translateX(-50%);
     display: block;
     height: 92%;
     width: auto;
