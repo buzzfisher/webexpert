@@ -597,7 +597,7 @@ img {
 }
 
 .form .btn {
-    align-self: flex-start;
+    align-self: center;
 }
 
 .form__status {
