@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=35">
+    <link rel="stylesheet" href="css/style.css?v=36">
 </head>
 <body>
 
@@ -131,53 +131,51 @@
             <div class="container">
                 <h2>Свяжитесь со мной</h2>
                 <div class="contact">
-                    <div class="contact__info">
-                        <p class="contact__lead">Оставьте заявку — свяжусь с вами в ближайшее время. Или напишите напрямую:</p>
-                        <a class="contact__item" href="tel:88129990776">8 (812) 999 0 776</a>
-                        <a class="contact__item" href="mailto:inbox@rybakov.expert">inbox@rybakov.expert</a>
-                        <a class="contact__item" href="https://t.me/managementlaboratoryrybakov" target="_blank" rel="noopener">Написать в Telegram</a>
+                    <div class="contact__photo">
+                        <img src="img/contact-photo.png?v=1" alt="Василий Рыбаков — бизнес-трекер" width="1024" height="1024">
                     </div>
-                    <form class="form" id="leadForm" novalidate>
-                        <div class="form__field">Тема обращения
-                            <div class="select">
-                                <button class="select__btn" id="leadSubjectBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
-                                    <span id="leadSubjectValue">Диагностическая сессия</span>
-                                </button>
-                                <ul class="select__list" id="leadSubjectList" role="listbox" hidden>
-                                    <li role="option" data-value="Диагностическая сессия" aria-selected="true">Диагностическая сессия</li>
-                                    <li role="option" data-value="Бизнес-трекинг">Бизнес-трекинг</li>
-                                    <li role="option" data-value="Корпоративный трекинг">Корпоративный трекинг</li>
-                                    <li role="option" data-value="Другое">Другое</li>
-                                </ul>
-                                <input type="hidden" name="Тема" id="leadSubject" value="Диагностическая сессия" required>
+                    <div class="contact__main">
+                        <p class="contact__lead">Оставьте заявку — свяжусь с вами в ближайшее время. Или напишите напрямую:</p>
+                        <div class="contact__chips">
+                            <a class="contact__chip" href="tel:88129990776">8 (812) 999 0 776</a>
+                            <a class="contact__chip" href="mailto:inbox@rybakov.expert">inbox@rybakov.expert</a>
+                        </div>
+                        <form class="form" id="leadForm" novalidate>
+                            <div class="form__field">Тема обращения
+                                <div class="select">
+                                    <button class="select__btn" id="leadSubjectBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                                        <span id="leadSubjectValue">Диагностическая сессия</span>
+                                    </button>
+                                    <ul class="select__list" id="leadSubjectList" role="listbox" hidden>
+                                        <li role="option" data-value="Диагностическая сессия" aria-selected="true">Диагностическая сессия</li>
+                                        <li role="option" data-value="Бизнес-трекинг">Бизнес-трекинг</li>
+                                        <li role="option" data-value="Корпоративный трекинг">Корпоративный трекинг</li>
+                                        <li role="option" data-value="Другое">Другое</li>
+                                    </ul>
+                                    <input type="hidden" name="Тема" id="leadSubject" value="Диагностическая сессия" required>
+                                </div>
                             </div>
-                        </div>
-                        <label class="form__field">Имя
-                            <input type="text" name="Имя" autocomplete="name">
-                        </label>
-                        <label class="form__field">Телефон или e-mail
-                            <input type="text" name="Контакт" required autocomplete="tel">
-                        </label>
-                        <label class="form__field">Комментарий
-                            <input type="text" name="Комментарий">
-                        </label>
-                        <div class="form__consents">
-                            <label class="form__consent">
-                                <input type="checkbox" name="Политика конфиденциальности" value="Принимаю" required>
-                                <span>Принимаю <a href="privacy.html">Политику конфиденциальности</a></span>
-                            </label>
-                            <label class="form__consent">
-                                <input type="checkbox" name="Пользовательское соглашение" value="Принимаю" required>
-                                <span>Принимаю <a href="terms.html">Пользовательское соглашение</a></span>
-                            </label>
-                            <label class="form__consent">
-                                <input type="checkbox" name="Информационные материалы" value="Согласен" checked>
-                                <span>Согласен на получение информационных материалов</span>
-                            </label>
-                        </div>
-                        <button class="btn" type="submit">Отправить заявку</button>
-                        <p class="form__status" id="formStatus" role="status"></p>
-                    </form>
+                            <input type="text" name="Имя" placeholder="Имя (необязательно)" autocomplete="name">
+                            <input type="text" name="Контакт" placeholder="Телефон или e-mail (обязательно)" required autocomplete="tel">
+                            <input type="text" name="Комментарий" placeholder="Комментарий (необязательно)">
+                            <div class="form__consents">
+                                <label class="form__consent">
+                                    <input type="checkbox" name="Политика конфиденциальности" value="Принимаю" required>
+                                    <span>Принимаю <a href="privacy.html">Политику конфиденциальности</a></span>
+                                </label>
+                                <label class="form__consent">
+                                    <input type="checkbox" name="Пользовательское соглашение" value="Принимаю" required>
+                                    <span>Принимаю <a href="terms.html">Пользовательское соглашение</a></span>
+                                </label>
+                                <label class="form__consent">
+                                    <input type="checkbox" name="Информационные материалы" value="Согласен" checked>
+                                    <span>Согласен на получение информационных материалов</span>
+                                </label>
+                            </div>
+                            <button class="btn" type="submit">Отправить заявку</button>
+                            <p class="form__status" id="formStatus" role="status"></p>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
