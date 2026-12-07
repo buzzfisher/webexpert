@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=33">
+    <link rel="stylesheet" href="css/style.css?v=34">
 </head>
 <body>
 
@@ -140,25 +140,35 @@
                     <form class="form" id="leadForm" novalidate>
                         <label class="form__field">Тема обращения
                             <select id="leadSubject" name="Тема" required>
-                                <option>Диагностическая сессия — бесплатно</option>
+                                <option>Диагностическая сессия</option>
                                 <option>Бизнес-трекинг</option>
                                 <option>Корпоративный трекинг</option>
                                 <option>Другое</option>
                             </select>
                         </label>
                         <label class="form__field">Имя
-                            <input type="text" name="Имя" required autocomplete="name">
+                            <input type="text" name="Имя" autocomplete="name">
                         </label>
                         <label class="form__field">Телефон или e-mail
                             <input type="text" name="Контакт" required autocomplete="tel">
                         </label>
                         <label class="form__field">Комментарий
-                            <textarea name="Комментарий" rows="3"></textarea>
+                            <input type="text" name="Комментарий">
                         </label>
-                        <label class="form__consent">
-                            <input type="checkbox" required>
-                            <span>Соглашаюсь с <a href="privacy.html">политикой конфиденциальности</a></span>
-                        </label>
+                        <div class="form__consents">
+                            <label class="form__consent">
+                                <input type="checkbox" name="Политика конфиденциальности" value="Принимаю" required>
+                                <span>Принимаю <a href="privacy.html">Политику конфиденциальности</a></span>
+                            </label>
+                            <label class="form__consent">
+                                <input type="checkbox" name="Пользовательское соглашение" value="Принимаю" required>
+                                <span>Принимаю <a href="terms.html">Пользовательское соглашение</a></span>
+                            </label>
+                            <label class="form__consent">
+                                <input type="checkbox" name="Информационные материалы" value="Согласен" checked>
+                                <span>Согласен на получение информационных материалов</span>
+                            </label>
+                        </div>
                         <button class="btn" type="submit">Отправить заявку</button>
                         <p class="form__status" id="formStatus" role="status"></p>
                     </form>
