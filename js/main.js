@@ -57,6 +57,48 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xeakqbwk';
 
 const leadForm = document.getElementById('leadForm');
 
+const selectBtn = document.getElementById('leadSubjectBtn');
+const selectList = document.getElementById('leadSubjectList');
+const subjectValueLabel = document.getElementById('leadSubjectValue');
+
+if (selectBtn && selectList) {
+    const closeList = () => {
+        selectList.hidden = true;
+        selectBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    selectBtn.addEventListener('click', () => {
+        const willOpen = selectList.hidden;
+        selectList.hidden = !willOpen;
+        selectBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    selectList.addEventListener('click', (event) => {
+        const item = event.target.closest('li[data-value]');
+        if (!item) {
+            return;
+        }
+        selectList.querySelectorAll('li').forEach((li) => li.removeAttribute('aria-selected'));
+        item.setAttribute('aria-selected', 'true');
+        const hiddenInput = document.getElementById('leadSubject');
+        hiddenInput.value = item.dataset.value;
+        subjectValueLabel.textContent = item.dataset.value;
+        closeList();
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.select')) {
+            closeList();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeList();
+        }
+    });
+}
+
 if (leadForm) {
     const subjectSelect = document.getElementById('leadSubject');
     const status = document.getElementById('formStatus');
@@ -64,6 +106,9 @@ if (leadForm) {
     document.querySelectorAll('[data-subject]').forEach((button) => {
         button.addEventListener('click', () => {
             subjectSelect.value = button.dataset.subject;
+            if (subjectValueLabel) {
+                subjectValueLabel.textContent = button.dataset.subject;
+            }
         });
     });
 

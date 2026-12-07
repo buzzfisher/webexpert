@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=34">
+    <link rel="stylesheet" href="css/style.css?v=35">
 </head>
 <body>
 
@@ -138,14 +138,20 @@
                         <a class="contact__item" href="https://t.me/managementlaboratoryrybakov" target="_blank" rel="noopener">Написать в Telegram</a>
                     </div>
                     <form class="form" id="leadForm" novalidate>
-                        <label class="form__field">Тема обращения
-                            <select id="leadSubject" name="Тема" required>
-                                <option>Диагностическая сессия</option>
-                                <option>Бизнес-трекинг</option>
-                                <option>Корпоративный трекинг</option>
-                                <option>Другое</option>
-                            </select>
-                        </label>
+                        <div class="form__field">Тема обращения
+                            <div class="select">
+                                <button class="select__btn" id="leadSubjectBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                                    <span id="leadSubjectValue">Диагностическая сессия</span>
+                                </button>
+                                <ul class="select__list" id="leadSubjectList" role="listbox" hidden>
+                                    <li role="option" data-value="Диагностическая сессия" aria-selected="true">Диагностическая сессия</li>
+                                    <li role="option" data-value="Бизнес-трекинг">Бизнес-трекинг</li>
+                                    <li role="option" data-value="Корпоративный трекинг">Корпоративный трекинг</li>
+                                    <li role="option" data-value="Другое">Другое</li>
+                                </ul>
+                                <input type="hidden" name="Тема" id="leadSubject" value="Диагностическая сессия" required>
+                            </div>
+                        </div>
                         <label class="form__field">Имя
                             <input type="text" name="Имя" autocomplete="name">
                         </label>
@@ -191,6 +197,6 @@
         <button class="btn btn--small" id="cookieAccept">Принять</button>
     </div>
 
-    <script src="js/main.js?v=8"></script>
+    <script src="js/main.js?v=9"></script>
 </body>
 </html>
