@@ -542,7 +542,7 @@ img {
 /* Правовые страницы */
 .legal {
     max-width: 820px;
-    padding: 56px 0 80px;
+    padding: 56px 24px 80px;
 }
 
 .legal h1 {
