@@ -407,20 +407,21 @@ img {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
     gap: 48px;
-    align-items: end;
 }
 
 .contact__photo {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
+    position: relative;
+    min-height: 200px;
 }
 
 .contact__photo img {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-width: 420px;
-    height: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    object-position: bottom center;
 }
 
 .contact__lead {
