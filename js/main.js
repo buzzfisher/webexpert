@@ -53,7 +53,7 @@ if ('IntersectionObserver' in window) {
     revealTargets.forEach((target) => revealObserver.observe(target));
 }
 
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://formspree.io/f/xeakqbwk';
 
 const leadForm = document.getElementById('leadForm');
 
@@ -91,13 +91,16 @@ if (leadForm) {
                 body: new FormData(leadForm),
                 headers: { Accept: 'application/json' },
             });
+            const data = await response.json().catch(() => null);
 
             if (response.ok) {
                 leadForm.reset();
                 status.textContent = 'Заявка отправлена. Свяжусь с вами в ближайшее время.';
                 status.classList.add('form__status--ok');
             } else {
-                throw new Error('Request failed');
+                const serverError = data && data.error ? ` (${data.error})` : '';
+                status.textContent = `Не удалось отправить${serverError}. Напишите напрямую: inbox@rybakov.expert или в Telegram.`;
+                status.classList.add('form__status--error');
             }
         } catch {
             status.textContent = 'Не удалось отправить. Напишите напрямую: inbox@rybakov.expert или в Telegram.';
