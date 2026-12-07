@@ -142,6 +142,7 @@ if (leadForm) {
                 leadForm.reset();
                 const formSuccess = document.getElementById('formSuccess');
                 if (formSuccess) {
+                    formSuccess.style.minHeight = `${leadForm.offsetHeight}px`;
                     leadForm.hidden = true;
                     formSuccess.hidden = false;
                 } else {
