@@ -600,6 +600,36 @@ img {
     align-self: center;
 }
 
+#leadForm[hidden] {
+    display: none;
+}
+
+.form-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 64px 0;
+    text-align: center;
+}
+
+.form-success[hidden] {
+    display: none;
+}
+
+.form-success__icon {
+    width: 58px;
+    height: 58px;
+    color: #6fe3a5;
+}
+
+.form-success__text {
+    font-size: 17px;
+    color: #6fe3a5;
+    max-width: 380px;
+}
+
 .form__status {
     font-size: 14.5px;
     color: rgba(255, 255, 255, 0.8);

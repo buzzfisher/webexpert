@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=39">
+    <link rel="stylesheet" href="css/style.css?v=40">
 </head>
 <body>
 
@@ -175,6 +175,12 @@
                             <button class="btn" type="submit">Отправить заявку</button>
                             <p class="form__status" id="formStatus" role="status"></p>
                         </form>
+                        <div class="form-success" id="formSuccess" hidden>
+                            <svg class="form-success__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>
+                            </svg>
+                            <p class="form-success__text">Заявка отправлена. Свяжусь с вами в ближайшее время.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -195,6 +201,6 @@
         <button class="btn btn--small" id="cookieAccept">Принять</button>
     </div>
 
-    <script src="js/main.js?v=9"></script>
+    <script src="js/main.js?v=10"></script>
 </body>
 </html>

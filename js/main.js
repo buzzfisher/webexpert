@@ -140,8 +140,14 @@ if (leadForm) {
 
             if (response.ok) {
                 leadForm.reset();
-                status.textContent = 'Заявка отправлена. Свяжусь с вами в ближайшее время.';
-                status.classList.add('form__status--ok');
+                const formSuccess = document.getElementById('formSuccess');
+                if (formSuccess) {
+                    leadForm.hidden = true;
+                    formSuccess.hidden = false;
+                } else {
+                    status.textContent = 'Заявка отправлена. Свяжусь с вами в ближайшее время.';
+                    status.classList.add('form__status--ok');
+                }
             } else {
                 const serverError = data && data.error ? ` (${data.error})` : '';
                 status.textContent = `Не удалось отправить${serverError}. Напишите напрямую: inbox@rybakov.expert или в Telegram.`;
