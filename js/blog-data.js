@@ -76,6 +76,15 @@ window.BLOG_ITEMS = [
     },
     {
         type: 'article',
+        title: 'О динамике потребностей человека',
+        url: 'blog/o-dinamike-potrebnostey-cheloveka/',
+        date: '2026-02-26',
+        dateLabel: '26.02.2026',
+        image: 'img/dp-razvitie.png',
+        excerpt: 'Динамика потребностей как иерархическая система: особенности (последовательность, периодичность, ограниченность времени), три варианта — выживание, потребление, развитие — и закон иерархических компенсаций Е. Седова.',
+    },
+    {
+        type: 'article',
         title: 'Индивидуальный и командный коучинг руководителей как инструмент поддержки организационных изменений',
         url: 'blog/individualnyy-i-komandnyy-kouching-rukovoditeley-kak-instrument-podderzhki-organizatsionnyh-izmeneniy/',
         date: '2026-01-06',
