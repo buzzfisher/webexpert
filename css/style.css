@@ -1420,6 +1420,14 @@ img {
     margin-bottom: 10px;
 }
 
+.article__cover {
+    display: block;
+    max-width: 300px;
+    margin: 0 auto 32px;
+    border-radius: 8px;
+    box-shadow: 0 14px 34px rgba(38, 38, 34, 0.22);
+}
+
 .article__cta {
     margin-top: 36px;
 }
