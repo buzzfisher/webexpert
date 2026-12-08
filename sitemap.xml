@@ -86,6 +86,11 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://buzzfisher.github.io/webexpert/blog/o-potrebnostyah-cheloveka-i-polze-tsikly-potrebleniya-resursov/</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://buzzfisher.github.io/webexpert/privacy.html</loc>
         <changefreq>yearly</changefreq>
         <priority>0.2</priority>

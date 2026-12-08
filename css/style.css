@@ -1481,6 +1481,20 @@ img {
     margin-bottom: 0;
 }
 
+.article figure {
+    margin: 0 0 28px;
+}
+
+.article figure .article__image {
+    margin: 0 0 8px;
+}
+
+.article figcaption {
+    font-size: 13px;
+    color: var(--color-muted);
+    text-align: center;
+}
+
 .article__video {
     position: relative;
     aspect-ratio: 16 / 9;

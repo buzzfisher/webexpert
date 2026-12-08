@@ -66,6 +66,15 @@ window.BLOG_ITEMS = [
         excerpt: 'Мировоззренческий интеллект как базовый интеллект жизнедеятельности: как формируется картина мира, пространство «интеллект–мировоззрение», светлые и тёмные, мудрость и просветление.',
     },
     {
+        type: 'article',
+        title: 'О потребностях человека и пользе. Циклы потребления ресурсов',
+        url: 'blog/o-potrebnostyah-cheloveka-i-polze-tsikly-potrebleniya-resursov/',
+        date: '2025-08-06',
+        dateLabel: '06.08.2025',
+        image: 'img/potrebnosti-estestvennaya-dinamika.png',
+        excerpt: 'Две группы потребностей — деятельности и ресурсов. Естественный, сокращённый и наркотический циклы потребления ресурса: какой режим даёт пользу, какой — вред.',
+    },
+    {
         type: 'post',
         title: 'Микроменеджмент — пример организационной проблемы психологического уровня',
         url: 'blog/mikromenedzhment-primer-organizatsionnoy-problemy-psihologicheskogo-urovnya/',
