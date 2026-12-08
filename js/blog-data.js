@@ -48,6 +48,15 @@ window.BLOG_ITEMS = [
         excerpt: 'Варианты объяснения действия системных законов Б. Хеллингера — принадлежности, иерархии и баланса — через системные принципы и законы кибернетики.',
     },
     {
+        type: 'article',
+        title: 'Просто, полно, быстро: выбери два из трех',
+        url: 'blog/prosto-polno-bystro-vyberi-dva-iz-treh/',
+        date: '2025-05-22',
+        dateLabel: '22.05.2025',
+        image: 'img/prosto-ogranicheniya-peredachi.png',
+        excerpt: 'Модель ограничений передачи информации: простота достигается за счёт полноты или скорости. Колмогоровская сложность, тезаурус, принцип Парето, аналогии и четыре требования к простоте.',
+    },
+    {
         type: 'post',
         title: 'Микроменеджмент — пример организационной проблемы психологического уровня',
         url: 'blog/mikromenedzhment-primer-organizatsionnoy-problemy-psihologicheskogo-urovnya/',

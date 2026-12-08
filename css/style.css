@@ -1447,6 +1447,23 @@ img {
     border-radius: var(--radius);
 }
 
+.article__gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 0 0 28px;
+}
+
+.article__gallery .article__image {
+    margin: 0;
+}
+
+@media (max-width: 560px) {
+    .article__gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
 .article__video {
     position: relative;
     aspect-ratio: 16 / 9;
