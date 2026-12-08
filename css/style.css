@@ -1066,7 +1066,7 @@ img {
     height: 44px;
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: 999px;
     font-size: 16px;
     font-weight: 600;
     color: var(--color-muted);
@@ -1133,11 +1133,39 @@ img {
 }
 
 .quiz-result__points {
-    padding-left: 22px;
     margin-top: 4px;
+    list-style: none;
+    padding-left: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+.quiz-result__points li {
+    position: relative;
+    padding-left: 26px;
+}
+
+.quiz-result__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 15px;
+    height: 15px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23f04e23' stroke-width='1.5'/%3E%3Cpath d='M5 8.2l2 2 4-4.4' fill='none' stroke='%23f04e23' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.quiz-result__points a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.quiz-result__points a:hover {
+    text-decoration: underline;
 }
 
 .quiz-result__lead {
@@ -1163,6 +1191,10 @@ img {
     display: flex;
     flex-direction: column;
     gap: 14px;
+}
+
+#quizLeadForm[hidden] {
+    display: none;
 }
 
 #quizLeadForm input[type="text"] {
