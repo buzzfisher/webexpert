@@ -777,8 +777,11 @@ img {
 
 .diagnostics__title {
     grid-area: title;
-    font-size: 34px;
     max-width: 720px;
+}
+
+.diagnostics__title h2 {
+    font-size: 34px;
 }
 
 .diagnostics__intro {
@@ -791,7 +794,7 @@ img {
     font-size: 15px;
     font-weight: 600;
     color: var(--color-accent);
-    margin: 0 0 10px;
+    margin: 14px 0 0;
 }
 
 .diagnostics__text {
@@ -805,8 +808,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 30px 4px 0;
-    border-top: 2px solid var(--color-dark);
+    padding: 4px;
 }
 
 .diagnostics__guides-head {
