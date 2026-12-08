@@ -76,6 +76,15 @@ window.BLOG_ITEMS = [
     },
     {
         type: 'article',
+        title: 'Индивидуальный и командный коучинг руководителей как инструмент поддержки организационных изменений',
+        url: 'blog/individualnyy-i-komandnyy-kouching-rukovoditeley-kak-instrument-podderzhki-organizatsionnyh-izmeneniy/',
+        date: '2026-01-06',
+        dateLabel: '06.01.2026',
+        image: 'img/kouching-izmeneniya.jpg',
+        excerpt: 'Материалы выпускной квалификационной работы (Московская бизнес-академия, 2025): факторы корпоративного коучинга, границы коучинга по оценке рисков и влияние на вовлеченность и продуктивность руководителей.',
+    },
+    {
+        type: 'article',
         title: 'Генеральный директор: кто это и зачем нужен в компании?',
         url: 'blog/generalnyy-direktor-kto-eto-i-zachem-nuzhen-v-kompanii/',
         date: '2026-01-04',
