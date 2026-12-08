@@ -183,3 +183,182 @@ if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(syncHeroPhoto);
 }
 syncHeroPhoto();
+
+const QUIZ_TOTAL = 20;
+
+const QUIZ_SEGMENTS = [
+    {
+        maxScore: 16,
+        title: 'Есть признаки критических системных проблем. Или ваша организация еще очень молода.',
+        paragraphs: [],
+        points: [
+            'Вам стоит серьезно задуматься о текущей ситуации в организации.',
+            'Очевидно, в процессе управления вы упускаете из внимания важные аспекты деятельности, влияющие на здоровье компании.',
+            'Рекомендуем прибегнуть к "Диагностической сессии", которая дает более детальное видение ситуации.',
+        ],
+    },
+    {
+        maxScore: 33,
+        title: 'Есть признаки системных проблем.',
+        paragraphs: [],
+        points: [
+            'Вам стоит серьезно задуматься о текущей ситуации в организации.',
+            'Возможно, в процессе управления вы упускаете из внимания важные аспекты деятельности, влияющие на здоровье компании.',
+            'Рекомендуем прибегнуть к "Диагностической сессии", которая дает более детальное видение ситуации. По результатам диагностики вы сможете увереннее принимать управленческие решения о дальнейших действиях.',
+            'Также рекомендуем обратить внимание на услугу «Бизнес-трекинг». Это реальный и оптимальный по показателю «результат/ качество/ цена» способ достижения бизнес-целей.',
+        ],
+    },
+    {
+        maxScore: 50,
+        title: 'Норма.',
+        paragraphs: [],
+        points: [
+            'В целом у вашей организации нормальные показатели. Однако риск приближения к кризисному состоянию и границе выживания достаточно высок.',
+            'Вам стоит задуматься о повышении устойчивости вашего бизнеса.',
+            'Рекомендуем прибегнуть к "Диагностической сессии", которая дает более детальное видение ситуации. По результатам диагностики вы сможете увереннее принимать управленческие решения о дальнейших действиях.',
+            'Также рекомендуем обратить внимание на услугу «Бизнес-трекинг». Это реальный и оптимальный по показателю «результат/ качество/ цена» способ достижения бизнес-целей.',
+        ],
+    },
+    {
+        maxScore: 66,
+        title: 'Хорошее состояние организации.',
+        paragraphs: [],
+        points: [
+            'Ваши показатели выше среднего. Однако есть существенный потенциал роста.',
+            'Для определения возможных направлений фокусировки усилий рекомендую прибегнуть к "Диагностической сессии". Результаты более глубокой диагностики позволят уверенно принимать управленческие решения.',
+            'Если готовы активно действовать прямо сейчас, обращайтесь за услугой «Бизнес-трекинг», позволяющей в 2 и более раза ускорять движение к бизнес-целям.',
+        ],
+    },
+    {
+        maxScore: 83,
+        title: 'Очень хорошее состояние организации!',
+        paragraphs: [
+            'Ваши показатели существенно выше среднего.',
+            'Желаю сохранять такой высокий уровень устойчивости и темпы развития!',
+            'Для мониторинга здоровья пользуйтесь данным тестом, чтобы не упустить важные изменения состояния.',
+        ],
+        points: [],
+    },
+    {
+        maxScore: 100,
+        title: 'Превосходное состояние организации!',
+        paragraphs: [
+            'Ваш бизнес — пример для других!',
+            'Желаю сохранять такой высокий уровень устойчивости и темпы развития!',
+        ],
+        points: [],
+    },
+];
+
+const quizForm = document.getElementById('quizForm');
+
+if (quizForm) {
+    const progressText = document.getElementById('quizProgress');
+    const bar = document.getElementById('quizBar');
+    const submitBtn = document.getElementById('quizSubmit');
+    const resultSection = document.getElementById('quizResult');
+    let quizAnswers = null;
+
+    const updateProgress = () => {
+        const answered = quizForm.querySelectorAll('input[type="radio"]:checked').length;
+        progressText.textContent = `Отвечено: ${answered} из ${QUIZ_TOTAL}`;
+        bar.style.width = `${(answered / QUIZ_TOTAL) * 100}%`;
+        submitBtn.disabled = answered < QUIZ_TOTAL;
+    };
+
+    quizForm.addEventListener('change', updateProgress);
+    updateProgress();
+
+    quizForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const answers = [];
+        let total = 0;
+        for (let i = 1; i <= QUIZ_TOTAL; i++) {
+            const checked = quizForm.querySelector(`input[name="q${i}"]:checked`);
+            if (!checked) {
+                updateProgress();
+                return;
+            }
+            answers.push(Number(checked.value));
+            total += Number(checked.value);
+        }
+        const segment = QUIZ_SEGMENTS.find((s) => total <= s.maxScore)
+            || QUIZ_SEGMENTS[QUIZ_SEGMENTS.length - 1];
+        quizAnswers = { total, answers, segment };
+
+        document.getElementById('quizResultTitle').textContent = segment.title;
+        const body = document.getElementById('quizResultBody');
+        body.innerHTML = '';
+        segment.paragraphs.forEach((text) => {
+            const p = document.createElement('p');
+            p.textContent = text;
+            body.appendChild(p);
+        });
+        if (segment.points.length) {
+            const ol = document.createElement('ol');
+            ol.className = 'quiz-result__points';
+            segment.points.forEach((text) => {
+                const li = document.createElement('li');
+                li.textContent = text;
+                ol.appendChild(li);
+            });
+            body.appendChild(ol);
+        }
+        resultSection.hidden = false;
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    const quizLeadForm = document.getElementById('quizLeadForm');
+    quizLeadForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const status = document.getElementById('quizLeadStatus');
+        status.className = 'form__status form__status--light';
+        if (!quizLeadForm.checkValidity()) {
+            quizLeadForm.reportValidity();
+            return;
+        }
+        if (!quizAnswers) {
+            return;
+        }
+        const data = new FormData(quizLeadForm);
+        data.append('Источник', 'Экспресс-оценка');
+        data.append('Тема', 'Разбор результатов экспресс-оценки');
+        data.append('Сегмент', quizAnswers.segment.title);
+        data.append('Балл', `${quizAnswers.total} из 100`);
+        quizAnswers.answers.forEach((value, index) => data.append(`Вопрос ${index + 1}`, String(value)));
+
+        const btn = quizLeadForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        try {
+            const response = await fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                body: data,
+                headers: { Accept: 'application/json' },
+            });
+            if (response.ok) {
+                quizLeadForm.hidden = true;
+                document.getElementById('quizLeadSuccess').hidden = false;
+            } else {
+                const respData = await response.json().catch(() => null);
+                const err = respData && respData.error ? ` (${respData.error})` : '';
+                status.textContent = `Не удалось отправить${err}. Напишите напрямую: inbox@rybakov.expert.`;
+                status.classList.add('form__status--error');
+                btn.disabled = false;
+            }
+        } catch {
+            status.textContent = 'Не удалось отправить. Напишите напрямую: inbox@rybakov.expert.';
+            status.classList.add('form__status--error');
+            btn.disabled = false;
+        }
+    });
+}
+
+const urlSubject = new URLSearchParams(window.location.search).get('subject');
+const subjectSelectInput = document.getElementById('leadSubject');
+if (urlSubject && subjectSelectInput) {
+    subjectSelectInput.value = urlSubject;
+    const label = document.getElementById('leadSubjectValue');
+    if (label) {
+        label.textContent = urlSubject;
+    }
+}
