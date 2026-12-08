@@ -76,6 +76,15 @@ window.BLOG_ITEMS = [
     },
     {
         type: 'article',
+        title: 'Как «пожары» сжигают стратегию',
+        url: 'blog/kak-pozhary-szhigayut-strategiyu/',
+        date: '2026-03-02',
+        dateLabel: '02.03.2026',
+        image: 'img/run-fix-change-disrupt.png',
+        excerpt: 'Почему операционная рутина съедает свыше 90% управленческого внимания: концепция RFCD, 7 видов потерь управленческого ресурса и кейс — как +20% производительности команды дают +100% к прибыли.',
+    },
+    {
+        type: 'article',
         title: 'О динамике потребностей человека',
         url: 'blog/o-dinamike-potrebnostey-cheloveka/',
         date: '2026-02-26',
