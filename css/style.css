@@ -769,26 +769,29 @@ img {
     column-gap: 36px;
     row-gap: 44px;
     grid-template-areas:
+        "title title"
         "intro assessment"
         "guides assessment"
         "turn session";
 }
 
+.diagnostics__title {
+    grid-area: title;
+    font-size: 34px;
+    max-width: 720px;
+}
+
 .diagnostics__intro {
     grid-area: intro;
     max-width: 780px;
-}
-
-.diagnostics__intro h2 {
-    font-size: 34px;
-    max-width: 720px;
+    margin-top: -28px;
 }
 
 .diagnostics__subtitle {
     font-size: 15px;
     font-weight: 600;
     color: var(--color-accent);
-    margin: 16px 0 10px;
+    margin: 0 0 10px;
 }
 
 .diagnostics__text {
@@ -804,6 +807,12 @@ img {
     gap: 12px;
     padding: 30px 4px 0;
     border-top: 2px solid var(--color-dark);
+}
+
+.diagnostics__guides-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
 
 .diagnostics__assessment {
@@ -998,11 +1007,16 @@ img {
         grid-template-columns: 1fr;
         row-gap: 36px;
         grid-template-areas:
+            "title"
             "intro"
             "assessment"
             "guides"
             "turn"
             "session";
+    }
+
+    .diagnostics__intro {
+        margin-top: -20px;
     }
 
     .diagnostics__session {
