@@ -1237,6 +1237,10 @@ img {
     align-self: center;
 }
 
+#quizLeadHead[hidden] {
+    display: none;
+}
+
 .form__status--light {
     color: var(--color-muted);
 }

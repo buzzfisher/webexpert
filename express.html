@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=48">
+    <link rel="stylesheet" href="css/style.css?v=49">
 </head>
 <body>
 
@@ -296,8 +296,10 @@
                 <div class="quiz-result__body" id="quizResultBody"></div>
 
                 <div class="quiz-result__lead">
-                    <h3>Получить разбор результатов</h3>
-                    <p>Оставьте контакт — пришлю разбор по вашим ответам и предложения по следующим шагам.</p>
+                    <div id="quizLeadHead">
+                        <h3>Получить разбор результатов</h3>
+                        <p>Оставьте контакт — пришлю разбор по вашим ответам и предложения по следующим шагам.</p>
+                    </div>
                     <form id="quizLeadForm" novalidate>
                         <input type="text" name="Контакт" placeholder="Телефон или e-mail (обязательно)" required>
                         <label class="quiz-consent">
@@ -306,7 +308,11 @@
                         </label>
                         <label class="quiz-consent">
                             <input type="checkbox" name="Политика конфиденциальности" value="Принимаю" required>
-                            <span>Принимаю <a href="privacy.html">Политику конфиденциальности</a></span>
+                            <span>Принимаю <a href="privacy.html" target="_blank" rel="noopener">Политику конфиденциальности</a></span>
+                        </label>
+                        <label class="quiz-consent">
+                            <input type="checkbox" name="Пользовательское соглашение" value="Принимаю" required>
+                            <span>Принимаю <a href="terms.html" target="_blank" rel="noopener">Пользовательское соглашение</a></span>
                         </label>
                         <button class="btn" type="submit">Получить разбор</button>
                         <p class="form__status form__status--light" id="quizLeadStatus" role="status"></p>
@@ -336,6 +342,6 @@
         <button class="btn btn--small" id="cookieAccept">Принять</button>
     </div>
 
-    <script src="js/main.js?v=15"></script>
+    <script src="js/main.js?v=16"></script>
 </body>
 </html>

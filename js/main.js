@@ -339,6 +339,7 @@ if (quizForm) {
                 headers: { Accept: 'application/json' },
             });
             if (response.ok) {
+                document.getElementById('quizLeadHead').hidden = true;
                 quizLeadForm.hidden = true;
                 document.getElementById('quizLeadSuccess').hidden = false;
             } else {
