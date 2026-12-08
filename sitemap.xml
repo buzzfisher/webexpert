@@ -81,6 +81,11 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://buzzfisher.github.io/webexpert/blog/intellekt-i-mirovozzrenie-mirovozzrencheskiy-intellekt/</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://buzzfisher.github.io/webexpert/privacy.html</loc>
         <changefreq>yearly</changefreq>
         <priority>0.2</priority>

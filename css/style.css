@@ -1464,6 +1464,23 @@ img {
     }
 }
 
+.article blockquote {
+    margin: 0 0 18px;
+    padding: 14px 20px;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-alt);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-style: italic;
+}
+
+.article blockquote p {
+    margin-bottom: 8px;
+}
+
+.article blockquote p:last-child {
+    margin-bottom: 0;
+}
+
 .article__video {
     position: relative;
     aspect-ratio: 16 / 9;
