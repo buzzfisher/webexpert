@@ -75,6 +75,15 @@ window.BLOG_ITEMS = [
         excerpt: 'Две группы потребностей — деятельности и ресурсов. Естественный, сокращённый и наркотический циклы потребления ресурса: какой режим даёт пользу, какой — вред.',
     },
     {
+        type: 'article',
+        title: 'Откуда взялся культ переработок и как с ним бороться?',
+        url: 'blog/otkuda-vzyalsya-kult-pererabotok-i-kak-s-nim-borotsya/',
+        date: '2026-01-04',
+        dateLabel: '04.01.2026',
+        image: 'img/kult-pererabotok.jpg',
+        excerpt: 'Как переработки влияют на результаты и вовлеченность, чего избегать HR-менеджеру (треугольник Карпмана) и как сделать переработки управляемым процессом по ТК РФ.',
+    },
+    {
         type: 'post',
         title: 'Микроменеджмент — пример организационной проблемы психологического уровня',
         url: 'blog/mikromenedzhment-primer-organizatsionnoy-problemy-psihologicheskogo-urovnya/',
