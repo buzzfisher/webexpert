@@ -36,6 +36,15 @@
         const card = document.createElement('article');
         card.className = 'blog-card';
 
+        if (item.image) {
+            const thumb = document.createElement('img');
+            thumb.className = 'blog-card__thumb';
+            thumb.src = prefix + item.image;
+            thumb.alt = item.title;
+            thumb.loading = 'lazy';
+            card.appendChild(thumb);
+        }
+
         const meta = document.createElement('div');
         meta.className = 'blog-card__meta';
 

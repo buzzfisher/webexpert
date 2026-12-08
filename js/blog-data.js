@@ -17,6 +17,7 @@ window.BLOG_ITEMS = [
         url: 'blog/metodika-diagnostiki-zdorovya-kompanii-po-soblyudeniyu-printsipov-organizatsionnogo-dizayna/',
         date: '2026-01-12',
         dateLabel: '12.01.2026',
+        image: 'img/article-image.png',
         excerpt: 'Чтобы компания была успешна, она должна быть успешна внутри и снаружи. Внешний успех измеряется финансовыми и маркетинговыми показателями, внутренний — диагностикой «здоровья» организации по принципам организационного дизайна.',
     },
     {
@@ -25,6 +26,7 @@ window.BLOG_ITEMS = [
         url: 'blog/upravlencheskiy-haos/',
         date: '2025-03-17',
         dateLabel: '17.03.2025',
+        image: 'img/book-cover.jpg',
         excerpt: 'Концептуальный взгляд на проблемы управления в организациях: источники управленческого хаоса, базовые модели, системные принципы и законы, подходы к снижению хаоса.',
     },
     {
@@ -33,6 +35,7 @@ window.BLOG_ITEMS = [
         url: 'blog/smena-pokoleniy-dlya-biznesa/',
         date: '2024-10-15',
         dateLabel: '15.10.2024',
+        image: 'img/post-smena-pokoleniy.jpg',
         excerpt: 'Почему молодёжь «такая» и «так» себя ведёт, почему всё будет хорошо и что делать руководителям коллективов: социальные роли, системные законы и четыре базовых принципа.',
     },
 ];

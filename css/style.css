@@ -1303,6 +1303,16 @@ img {
     box-shadow: 0 10px 28px rgba(38, 38, 34, 0.08);
 }
 
+.blog-card__thumb {
+    display: block;
+    width: calc(100% + 56px);
+    max-width: none;
+    height: 170px;
+    object-fit: cover;
+    margin: -26px -28px 16px;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
 .blog-card__meta {
     display: flex;
     justify-content: space-between;
