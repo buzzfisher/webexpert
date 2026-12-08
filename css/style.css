@@ -763,9 +763,20 @@ img {
 }
 
 /* Диагностика (лид-магниты) */
+.diagnostics__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 36px;
+    row-gap: 44px;
+    grid-template-areas:
+        "intro assessment"
+        "guides assessment"
+        "turn session";
+}
+
 .diagnostics__intro {
+    grid-area: intro;
     max-width: 780px;
-    margin-bottom: 44px;
 }
 
 .diagnostics__intro h2 {
@@ -786,15 +797,17 @@ img {
     max-width: 640px;
 }
 
-.diagnostics__self {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 32px;
-    align-items: stretch;
-    margin-bottom: 48px;
+.diagnostics__guides {
+    grid-area: guides;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 30px 4px 0;
+    border-top: 2px solid var(--color-dark);
 }
 
 .diagnostics__assessment {
+    grid-area: assessment;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -849,14 +862,6 @@ img {
     margin-top: 6px;
 }
 
-.diagnostics__guides {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 30px 4px 0;
-    border-top: 2px solid var(--color-dark);
-}
-
 .diagnostics__guides h3 {
     font-size: 19px;
 }
@@ -877,8 +882,8 @@ img {
 }
 
 .diagnostics__turn {
+    grid-area: turn;
     max-width: 720px;
-    margin-bottom: 48px;
     padding-top: 36px;
     border-top: 1px solid var(--color-line);
 }
@@ -896,6 +901,7 @@ img {
 }
 
 .diagnostics__session {
+    grid-area: session;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -984,9 +990,19 @@ img {
     }
 
     .services,
-    .contact,
-    .diagnostics__self {
+    .contact {
         grid-template-columns: 1fr;
+    }
+
+    .diagnostics__grid {
+        grid-template-columns: 1fr;
+        row-gap: 36px;
+        grid-template-areas:
+            "intro"
+            "assessment"
+            "guides"
+            "turn"
+            "session";
     }
 
     .diagnostics__session {
