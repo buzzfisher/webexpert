@@ -1464,6 +1464,68 @@ img {
     border: 0;
 }
 
+/* Карточка-превью видео (ВК Клипы и др. без embed) */
+.video-card {
+    position: relative;
+    display: block;
+    margin: 0 0 28px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.video-card__thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform var(--tr);
+}
+
+.video-card:hover .video-card__thumb {
+    transform: scale(1.02);
+}
+
+.video-card__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(240, 78, 35, 0.95);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: background var(--tr), transform var(--tr);
+}
+
+.video-card__play svg {
+    width: 30px;
+    height: 30px;
+    margin-left: 4px;
+}
+
+.video-card:hover .video-card__play {
+    background: var(--color-accent-hover);
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.video-card__label {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    padding: 6px 14px;
+    background: rgba(20, 20, 18, 0.75);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
 .article__cta {
     margin-top: 36px;
 }
