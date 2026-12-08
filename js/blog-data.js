@@ -44,6 +44,7 @@ window.BLOG_ITEMS = [
         url: 'blog/mikromenedzhment-primer-organizatsionnoy-problemy-psihologicheskogo-urovnya/',
         date: '2026-07-17',
         dateLabel: '17.07.2026',
+        image: 'img/mikromenedzhment.png',
         excerpt: 'Психологические проблемы — не мистика: как установка «всё контролировать» превращается в системное ограничение и узкое горлышко бизнеса.',
     },
 ];
