@@ -66,6 +66,36 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://buzzfisher.github.io/webexpert/blog/v-chem-polza-upravlencheskogo-haosa/</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://buzzfisher.github.io/webexpert/blog/varianty-otvetov-na-vopros-v-chem-polza-upravlencheskogo-haosa/</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://buzzfisher.github.io/webexpert/blog/start-serii-postov-pro-upravlencheskiy-haos/</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://buzzfisher.github.io/webexpert/blog/suschestvennoe-nesootvetstvie-sub-ekta-upravleniya-i-sistemy-upravleniya/</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://buzzfisher.github.io/webexpert/blog/vnutrenniy-istochnik-energii-sobstvennika-kak-uslovie-zdorovogo-razvitiya-biznesa/</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://buzzfisher.github.io/webexpert/blog/otsutstvie-podsistemy-upravleniya-razvitiem-kak-istochnik-haosa/</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://buzzfisher.github.io/webexpert/blog/zakon-chto-dyshlo-printsip-tselenapravlennosti-1/</loc>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
