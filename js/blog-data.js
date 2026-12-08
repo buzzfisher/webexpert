@@ -39,6 +39,15 @@ window.BLOG_ITEMS = [
         excerpt: 'Почему молодёжь «такая» и «так» себя ведёт, почему всё будет хорошо и что делать руководителям коллективов: социальные роли, системные законы и четыре базовых принципа.',
     },
     {
+        type: 'article',
+        title: 'Системные законы Б. Хеллингера в контексте принципов и законов кибернетики',
+        url: 'blog/sistemnye-zakony-b-hellingera-v-kontekste-printsipov-i-zakonov-kibernetiki/',
+        date: '2025-03-26',
+        dateLabel: '26.03.2025',
+        image: 'img/sistemnye-zakony-hellingera.png',
+        excerpt: 'Варианты объяснения действия системных законов Б. Хеллингера — принадлежности, иерархии и баланса — через системные принципы и законы кибернетики.',
+    },
+    {
         type: 'post',
         title: 'Микроменеджмент — пример организационной проблемы психологического уровня',
         url: 'blog/mikromenedzhment-primer-organizatsionnoy-problemy-psihologicheskogo-urovnya/',
