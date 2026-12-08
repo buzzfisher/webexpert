@@ -1346,7 +1346,7 @@ img {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 28px;
+    margin: 24px 0 28px;
 }
 
 .blog-tabs a {
@@ -1423,9 +1423,18 @@ img {
 .article__cover {
     display: block;
     max-width: 300px;
+    height: auto;
     margin: 0 auto 32px;
     border-radius: 8px;
     box-shadow: 0 14px 34px rgba(38, 38, 34, 0.22);
+}
+
+.article__image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 28px;
+    border-radius: var(--radius);
 }
 
 .article__cta {
