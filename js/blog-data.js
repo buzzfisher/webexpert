@@ -76,6 +76,15 @@ window.BLOG_ITEMS = [
     },
     {
         type: 'article',
+        title: 'Генеральный директор: кто это и зачем нужен в компании?',
+        url: 'blog/generalnyy-direktor-kto-eto-i-zachem-nuzhen-v-kompanii/',
+        date: '2026-01-04',
+        dateLabel: '04.01.2026',
+        image: 'img/generalnyy-direktor-kapitan.png',
+        excerpt: 'Какие задачи гендиректора нельзя делегировать, минимальные требования к коммуникациям с командой, три пары уравновешиваемых качеств и различия между малым бизнесом и корпорацией.',
+    },
+    {
+        type: 'article',
         title: 'Откуда взялся культ переработок и как с ним бороться?',
         url: 'blog/otkuda-vzyalsya-kult-pererabotok-i-kak-s-nim-borotsya/',
         date: '2026-01-04',
