@@ -978,10 +978,15 @@ img {
 }
 
 .quiz__progress {
+    position: sticky;
+    top: 72px;
+    z-index: 40;
     display: flex;
     align-items: center;
     gap: 16px;
     margin-bottom: 12px;
+    padding: 14px 0 12px;
+    background: var(--color-light);
     font-size: 14px;
     font-weight: 600;
     color: var(--color-muted);
@@ -1321,6 +1326,10 @@ img {
     .quiz__scale {
         padding-left: 0;
         gap: 8px;
+    }
+
+    .quiz__progress {
+        top: 84px;
     }
 
     .quiz__opt span {

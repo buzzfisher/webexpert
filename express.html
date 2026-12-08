@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=46">
+    <link rel="stylesheet" href="css/style.css?v=47">
 </head>
 <body>
 
@@ -69,12 +69,13 @@
                     <p>Каждый бизнес уникален! И в зависимости от ситуации и стадии развития бизнес может иметь разные диапазоны «нормальных состояний». Вопросы анкеты не имеют правильных или неправильных ответов.</p>
                 </div>
                 <p class="quiz-intro__meta">Бесплатно · Самостоятельно · ~5–7 минут</p>
-                <a class="btn" href="#quiz">Начать оценку</a>
+                <button class="btn" id="quizStart" type="button">Начать оценку</button>
             </div>
         </section>
 
         <section class="section quiz" id="quiz">
             <div class="container">
+                <div class="quiz__body" id="quizBody">
                 <div class="quiz__progress">
                     <span id="quizProgress">Отвечено: 0 из 20</span>
                     <div class="quiz__bar"><span id="quizBar"></span></div>
@@ -284,6 +285,7 @@
                     </fieldset>
                     <button class="btn quiz__submit" id="quizSubmit" type="submit" disabled>Получить результат</button>
                 </form>
+                </div>
             </div>
         </section>
 
@@ -334,6 +336,6 @@
         <button class="btn btn--small" id="cookieAccept">Принять</button>
     </div>
 
-    <script src="js/main.js?v=13"></script>
+    <script src="js/main.js?v=14"></script>
 </body>
 </html>

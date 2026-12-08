@@ -365,3 +365,15 @@ if (urlSubject && subjectSelectInput) {
         label.textContent = urlSubject;
     }
 }
+
+const quizBody = document.getElementById('quizBody');
+const quizStartBtn = document.getElementById('quizStart');
+
+if (quizBody && quizStartBtn) {
+    quizBody.hidden = true;
+    quizStartBtn.addEventListener('click', () => {
+        quizBody.hidden = false;
+        quizStartBtn.hidden = true;
+        document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+}
