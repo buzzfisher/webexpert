@@ -14,11 +14,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=59">
+    <link rel="stylesheet" href="../css/style.css?v=60">
 </head>
 <body>
 
-    <header class="site-header">
+    <header class="site-header" id="top">
         <div class="container site-header__inner">
             <a class="logo" href="../index.html">
                 <svg class="logo__mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" aria-hidden="true">
@@ -69,10 +69,9 @@
                     <p>Справочный материал по четырём моделям организационной диагностики — Адизес, Грейвз (спиральная динамика), Грейнер и Кэневин — с навигатором по их применению.</p>
 
                     <h2>Навигатор по диагностическим моделям</h2>
-                    <p>Стартовая точка для диагностической сессии. Выберите модель в зависимости от вопроса, на который нужно ответить.</p>
 
                     <div class="guide-nav">
-                        <div class="guide-nav__card">
+                        <a class="guide-nav__card" href="#adizes">
                             <h3>Адизес</h3>
                             <span class="guide-nav__sub">Жизненный цикл</span>
                             <span class="guide-nav__label">Ключевой вопрос</span>
@@ -83,8 +82,8 @@
                                 <li>понимание нормальных vs аномальных проблем;</li>
                                 <li>планирование управленческого развития.</li>
                             </ul>
-                        </div>
-                        <div class="guide-nav__card">
+                        </a>
+                        <a class="guide-nav__card" href="#graves">
                             <h3>Грейвз</h3>
                             <span class="guide-nav__sub">Спиральная динамика</span>
                             <span class="guide-nav__label">Ключевой вопрос</span>
@@ -95,8 +94,8 @@
                                 <li>понимание мотивации людей;</li>
                                 <li>планирование культурных трансформаций.</li>
                             </ul>
-                        </div>
-                        <div class="guide-nav__card">
+                        </a>
+                        <a class="guide-nav__card" href="#greiner">
                             <h3>Грейнер</h3>
                             <span class="guide-nav__sub">Кризисы роста</span>
                             <span class="guide-nav__label">Ключевой вопрос</span>
@@ -107,8 +106,8 @@
                                 <li>планирование управленческих изменений;</li>
                                 <li>понимание «почему не работает» в управлении.</li>
                             </ul>
-                        </div>
-                        <div class="guide-nav__card">
+                        </a>
+                        <a class="guide-nav__card" href="#cynefin">
                             <h3>Кэневин</h3>
                             <span class="guide-nav__sub">Домены сложности</span>
                             <span class="guide-nav__label">Ключевой вопрос</span>
@@ -119,7 +118,7 @@
                                 <li>выбор правильного стиля принятия решений;</li>
                                 <li>понимание: нужен план или эксперимент?</li>
                             </ul>
-                        </div>
+                        </a>
                     </div>
 
                     <h2>Как использовать модели вместе</h2>
@@ -538,6 +537,10 @@
         <p class="cookie-banner__text">Используя данный сайт, вы даёте согласие на использование файлов cookie. Подробнее — в <a href="../privacy.html">политике конфиденциальности</a>.</p>
         <button class="btn btn--small" id="cookieAccept">Принять</button>
     </div>
+
+    <a class="to-top" href="#top" aria-label="Наверх">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
 
     <script src="../js/main.js?v=17"></script>
 </body>

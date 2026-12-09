@@ -1638,6 +1638,18 @@ img {
     margin-bottom: 12px;
 }
 
+a.guide-nav__card {
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--tr), transform var(--tr), box-shadow var(--tr);
+}
+
+a.guide-nav__card:hover {
+    border-color: rgba(240, 78, 35, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(38, 38, 34, 0.1);
+}
+
 .guide-nav__card ul {
     margin: 0 0 12px 18px;
     font-size: 15px;
@@ -1686,6 +1698,34 @@ img {
     .guide-combo td:first-child {
         white-space: normal;
     }
+}
+
+/* Кнопка «наверх» */
+.to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    z-index: 90;
+    transition: background var(--tr), transform var(--tr);
+}
+
+.to-top:hover {
+    background: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.to-top svg {
+    width: 20px;
+    height: 20px;
 }
 
 /* Адаптив */
