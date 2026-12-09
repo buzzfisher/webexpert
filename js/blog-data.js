@@ -134,6 +134,7 @@ window.BLOG_ITEMS = [
         url: 'blog/vnutrenniy-istochnik-energii-sobstvennika-kak-uslovie-zdorovogo-razvitiya-biznesa/',
         date: '2026-04-21',
         dateLabel: '21.04.2026',
+        image: 'img/istoshchenie-resurs-sobstvennika.png',
         excerpt: 'Кейс: «больше контроля и давления, больше KPI». Собственник вымотан, злится, не слышит обратную связь — ключевое ограничение бизнеса находится на психологическом уровне.',
     },
     {
@@ -142,6 +143,7 @@ window.BLOG_ITEMS = [
         url: 'blog/suschestvennoe-nesootvetstvie-sub-ekta-upravleniya-i-sistemy-upravleniya/',
         date: '2026-04-16',
         dateLabel: '16.04.2026',
+        image: 'img/ukh-neadekvatnyy-subyekt.jpg',
         excerpt: 'Два признака существенного несоответствия: цели не достигаются несколько циклов подряд, а управление снижает устойчивость системы — после каждого управленческого акта становится больше хаоса.',
     },
     {
@@ -159,6 +161,7 @@ window.BLOG_ITEMS = [
         url: 'blog/otsutstvie-podsistemy-upravleniya-razvitiem-kak-istochnik-haosa/',
         date: '2026-05-03',
         dateLabel: '03.05.2026',
+        image: 'img/ukhaos-generator-idey.png',
         excerpt: 'Кейс: новые направления без проектного офиса. Инициативы стартуют как поручения от собственника, конкурируют за ресурсы, а после провалов превращаются в запреты. Семь источников управленческого хаоса.',
     },
     {
