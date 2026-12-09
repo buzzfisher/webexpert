@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://buzzfisher.github.io/webexpert/sitemap.xml
+Sitemap: https://rybakov.expert/sitemap.xml
