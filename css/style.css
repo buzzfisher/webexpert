@@ -1992,3 +1992,415 @@ a.guide-nav__card:hover {
   .mref-block-row{grid-template-columns:1fr;gap:0}
   .mref-stage__header{gap:11px;padding:15px 14px}
 }
+
+.diagnostics__session-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 14px;
+}
+
+.diagnostics__session-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.diagnostics__session-link:hover {
+    color: #fff;
+}
+
+.diagnosis-hero {
+    padding: 48px 0 80px;
+}
+
+.diagnosis-hero .article__back {
+    margin-bottom: 28px;
+}
+
+.diagnosis-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+    align-items: center;
+    gap: 48px;
+}
+
+.diagnosis-eyebrow {
+    margin-bottom: 14px;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.diagnosis-hero h1 {
+    max-width: 760px;
+    margin-bottom: 20px;
+    font-size: 48px;
+}
+
+.diagnosis-hero__lead {
+    max-width: 680px;
+    color: var(--color-muted);
+    font-size: 18px;
+}
+
+.diagnosis-hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.diagnosis-hero__secondary {
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.diagnosis-hero__secondary:hover {
+    color: var(--color-accent);
+}
+
+.diagnosis-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    list-style: none;
+}
+
+.diagnosis-meta li {
+    padding: 5px 12px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-olive);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.diagnosis-hero__card,
+.diagnosis-card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.diagnosis-hero__card {
+    padding: 30px;
+    border-top: 3px solid var(--color-accent);
+    box-shadow: 0 18px 44px rgba(38, 38, 34, 0.08);
+}
+
+.diagnosis-card-label {
+    margin-bottom: 10px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.diagnosis-hero__card h2 {
+    margin-bottom: 18px;
+    font-size: 23px;
+}
+
+.diagnosis-card-list,
+.diagnosis-list {
+    list-style: none;
+}
+
+.diagnosis-card-list li {
+    position: relative;
+    margin-bottom: 12px;
+    padding-left: 24px;
+    font-size: 15px;
+}
+
+.diagnosis-card-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.diagnosis-card-note {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.diagnosis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.diagnosis-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.diagnosis-card {
+    padding: 28px;
+}
+
+.diagnosis-card h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.diagnosis-card p {
+    color: var(--color-muted);
+    font-size: 15.5px;
+}
+
+.diagnosis-card p + p {
+    margin-top: 14px;
+}
+
+.diagnosis-card--muted {
+    background: transparent;
+}
+
+.diagnosis-card .diagnosis-card-title {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.diagnosis-list li {
+    position: relative;
+    margin-bottom: 12px;
+    padding-left: 20px;
+}
+
+.diagnosis-list li:last-child {
+    margin-bottom: 0;
+}
+
+.diagnosis-list li::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--color-accent);
+    border-radius: 50%;
+}
+
+.diagnosis-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    list-style: none;
+}
+
+.diagnosis-steps li {
+    padding: 24px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius);
+}
+
+.diagnosis-steps li > span {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.diagnosis-steps h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.diagnosis-steps p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14.5px;
+}
+
+.diagnosis-faq {
+    max-width: 900px;
+}
+
+.diagnosis-faq details {
+    padding: 0 22px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+}
+
+.diagnosis-faq details + details {
+    margin-top: 12px;
+}
+
+.diagnosis-faq summary {
+    position: relative;
+    padding: 18px 28px 18px 0;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+
+.diagnosis-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.diagnosis-faq summary::after {
+    content: "+";
+    position: absolute;
+    top: 15px;
+    right: 0;
+    color: var(--color-accent);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.diagnosis-faq details[open] summary::after {
+    content: "−";
+}
+
+.diagnosis-faq details p {
+    margin-bottom: 18px;
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+.diagnosis-related {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.diagnosis-related p {
+    flex: 1;
+}
+
+.diagnosis-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.diagnosis-link:hover {
+    text-decoration: underline;
+}
+
+.diagnosis-cta {
+    text-align: center;
+}
+
+.diagnosis-cta h2 {
+    max-width: 800px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.diagnosis-cta p {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.diagnosis-cta__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.diagnosis-cta__actions > a:not(.btn) {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.diagnosis-cta__actions > a:not(.btn):hover {
+    color: #fff;
+}
+
+@media (max-width: 960px) {
+    .diagnosis-hero {
+        padding: 40px 0 64px;
+    }
+
+    .diagnosis-hero__grid,
+    .diagnosis-grid,
+    .diagnosis-grid--three {
+        grid-template-columns: 1fr;
+    }
+
+    .diagnosis-hero__grid {
+        gap: 36px;
+    }
+
+    .diagnosis-hero h1 {
+        font-size: 38px;
+    }
+
+    .diagnosis-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .diagnostics__session-actions {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 560px) {
+    .diagnosis-hero h1 {
+        font-size: 30px;
+    }
+
+    .diagnosis-hero__lead {
+        font-size: 16px;
+    }
+
+    .diagnosis-hero__actions {
+        align-items: stretch;
+    }
+
+    .diagnosis-hero__actions .btn,
+    .diagnosis-cta__actions .btn {
+        padding: 14px 20px;
+        text-align: center;
+    }
+
+    .diagnosis-hero__card,
+    .diagnosis-card {
+        padding: 22px;
+    }
+
+    .diagnosis-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .diagnosis-faq details {
+        padding: 0 16px;
+    }
+
+    .diagnosis-faq summary {
+        font-size: 15px;
+    }
+
+    .diagnosis-cta__actions {
+        align-items: stretch;
+    }
+
+    .diagnosis-cta__actions > a:not(.btn) {
+        text-align: center;
+    }
+}
