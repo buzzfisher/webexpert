@@ -545,6 +545,76 @@ img {
     text-decoration: underline;
 }
 
+.faq__groups {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 36px;
+}
+
+.faq-group__title {
+    margin-bottom: 16px;
+    color: var(--color-olive);
+    font-size: 22px;
+}
+
+.faq-group__items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px 24px;
+}
+
+.faq-group__items details {
+    padding: 0 18px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+}
+
+.faq-group__items details[open] {
+    border-color: rgba(240, 78, 35, 0.35);
+}
+
+.faq-group__items summary {
+    position: relative;
+    padding: 16px 28px 16px 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq-group__items summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-group__items summary::after {
+    content: "+";
+    position: absolute;
+    top: 14px;
+    right: 0;
+    color: var(--color-accent);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.faq-group__items details[open] summary::after {
+    content: "−";
+}
+
+.faq-group__items details p {
+    margin-bottom: 16px;
+    color: var(--color-muted);
+    font-size: 14.5px;
+    line-height: 1.65;
+}
+
+.faq-group__items details:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
 /* Услуги / форматы */
 .services {
     display: grid;
@@ -2065,6 +2135,14 @@ a.guide-nav__card:hover {
 
     .fit__link {
         text-align: left;
+    }
+
+    .faq-group__items {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-group__items details:last-child:nth-child(odd) {
+        grid-column: auto;
     }
 
     .diagnostics__grid {
