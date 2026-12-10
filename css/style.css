@@ -840,7 +840,7 @@ img {
 .diagnostics__intro {
     grid-area: intro;
     max-width: 780px;
-    margin-top: -28px;
+    margin-top: 0;
 }
 
 .diagnostics__subtitle {
@@ -862,6 +862,7 @@ img {
     flex-direction: column;
     gap: 12px;
     padding: 4px;
+    margin-top: -24px;
 }
 
 .diagnostics__guides-head {
@@ -1886,6 +1887,10 @@ a.guide-nav__card:hover {
 
     .diagnostics__intro {
         margin-top: -20px;
+    }
+
+    .diagnostics__guides {
+        margin-top: 0;
     }
 
     .quiz__scale {
