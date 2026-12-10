@@ -432,6 +432,119 @@ img {
     font-size: 16px;
 }
 
+.fit__lead {
+    max-width: 880px;
+}
+
+.fit__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 36px;
+}
+
+.fit-card {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.fit-card--yes {
+    border-top: 3px solid var(--color-accent);
+}
+
+.fit-card--no {
+    background: var(--color-alt);
+    border-top: 3px solid var(--color-olive);
+}
+
+.fit-card h3 {
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.fit-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+}
+
+.fit-card li {
+    position: relative;
+    padding-left: 28px;
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+.fit-card li strong {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.fit-card li::before {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fit-card--yes li::before {
+    content: "✓";
+    background: rgba(240, 78, 35, 0.14);
+    color: var(--color-accent);
+}
+
+.fit-card--no li::before {
+    content: "×";
+    background: rgba(63, 63, 58, 0.1);
+    color: var(--color-olive);
+}
+
+.fit__note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-top: 28px;
+    padding: 24px 28px;
+    background: var(--color-alt);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.fit__note h3 {
+    margin-bottom: 6px;
+    font-size: 19px;
+}
+
+.fit__note p {
+    max-width: 760px;
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+.fit__link {
+    flex-shrink: 0;
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    text-decoration: none;
+}
+
+.fit__link:hover {
+    text-decoration: underline;
+}
+
 /* Услуги / форматы */
 .services {
     display: grid;
@@ -1940,8 +2053,18 @@ a.guide-nav__card:hover {
     .services,
     .contact,
     .problems__grid,
-    .comparison__grid {
+    .comparison__grid,
+    .fit__grid {
         grid-template-columns: 1fr;
+    }
+
+    .fit__note {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fit__link {
+        text-align: left;
     }
 
     .diagnostics__grid {
@@ -2061,6 +2184,18 @@ a.guide-nav__card:hover {
 
     .comparison-card--featured {
         padding: 24px 22px;
+    }
+
+    .fit-card {
+        padding: 22px;
+    }
+
+    .fit-card li {
+        font-size: 14.5px;
+    }
+
+    .fit__note {
+        padding: 20px;
     }
 
     .cookie-banner {
