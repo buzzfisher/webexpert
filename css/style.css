@@ -309,6 +309,59 @@ img {
     font-style: italic;
 }
 
+.problems__lead {
+    max-width: 940px;
+}
+
+.problems__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 36px;
+}
+
+.problem-card {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.problem-card__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.problem-card__icon {
+    width: 48px;
+    height: 48px;
+    padding: 11px;
+    background: rgba(240, 78, 35, 0.14);
+    border-radius: 12px;
+    color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+.problem-card h3 {
+    font-size: 20px;
+}
+
+.problem-card p {
+    color: var(--color-muted);
+    font-size: 15.5px;
+}
+
+.problems__note {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: var(--color-alt);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 16px;
+}
+
 /* Услуги / форматы */
 .services {
     display: grid;
@@ -1814,7 +1867,8 @@ a.guide-nav__card:hover {
     }
 
     .services,
-    .contact {
+    .contact,
+    .problems__grid {
         grid-template-columns: 1fr;
     }
 
@@ -1906,6 +1960,23 @@ a.guide-nav__card:hover {
 
     .section {
         padding: 56px 0;
+    }
+
+    .problem-card {
+        padding: 22px;
+    }
+
+    .problem-card__head {
+        align-items: flex-start;
+    }
+
+    .problem-card h3 {
+        font-size: 18px;
+    }
+
+    .problems__note {
+        padding: 18px 20px;
+        font-size: 15px;
     }
 
     .cookie-banner {
