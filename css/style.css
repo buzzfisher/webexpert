@@ -746,10 +746,6 @@ img {
     border-top: 1px solid var(--color-line);
 }
 
-.case-card__block + .case-card__block {
-    margin-top: 14px;
-}
-
 .case-card__block--wide {
     margin-top: 18px;
 }
