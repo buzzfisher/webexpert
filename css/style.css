@@ -975,6 +975,24 @@ img {
     align-self: center;
 }
 
+.service__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.service__link {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.service__link:hover {
+    color: #fff;
+}
+
 /* Контакты и форма */
 .contact {
     display: grid;
