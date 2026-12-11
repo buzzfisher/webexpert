@@ -167,7 +167,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=72">
+    <link rel="stylesheet" href="css/style.css?v=73">
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function (m, e, t, r, i, k, a) {
@@ -516,47 +516,128 @@
                 <h2 id="cases-title">Кейсы</h2>
                 <p class="section__lead cases__lead">Примеры того, как фокусировка на главном ограничении и короткие циклы действий меняют результат.</p>
 
-                <article class="case-card">
-                    <div class="case-card__main">
-                        <p class="case-card__meta">ИТ-продукт · Логистика · Команда ~100 человек</p>
-                        <h3>Скорость реализации бизнес-инициатив в ИТ-продукте выросла более чем в 2 раза без увеличения команды</h3>
-
-                        <div class="case-card__block">
-                            <h4>Задача</h4>
-                            <p>Направление разработки сайта и мобильного приложения логистической компании: около 100 специалистов. Бэклог рос, сроки срывались, 8 из 10 обещаний заказчикам переносились. Бизнес упускал выгоду. Требовалось кратно повысить скорость и предсказуемость.</p>
+                <div class="cases__grid">
+                    <article class="case-card">
+                        <div class="case-card__head">
+                            <p class="case-card__meta">ИТ-продукт · Логистика · Команда ~100 человек</p>
+                            <h3>Скорость реализации бизнес-инициатив в ИТ-продукте выросла более чем в 2 раза без увеличения команды</h3>
                         </div>
 
-                        <div class="case-card__block">
-                            <h4>Что обнаружили</h4>
-                            <p>Главные ограничения — неподходящая декомпозиция команд и архитектуры, недостаточные управленческие компетенции некоторых тимлидов разработки, нестабильные приоритеты. Лишние зависимости, перегрузка руководителей и постоянная смена задач снижали предсказуемость.</p>
+                        <div class="case-metrics">
+                            <div class="case-metric-chip">
+                                <strong>&gt;2×</strong>
+                                <span>рост скорости реализации бэклога</span>
+                            </div>
+                            <div class="case-metric-chip">
+                                <strong>−60%</strong>
+                                <span>существенных багов</span>
+                            </div>
+                            <div class="case-metric-chip">
+                                <strong>9 мес.</strong>
+                                <span>на бэклог, рассчитанный на 2+ года</span>
+                            </div>
                         </div>
 
-                        <div class="case-card__block">
-                            <h4>Что изменили</h4>
-                            <p>Пересобрали команды с учётом архитектуры продуктов, добавили недостающие роли. Перестроили работу с бэклогом и приоритетами. Внедрили адаптированный Scrum, обучили команду планированию и оценке. Обновили модули, технологии сборки и поставки продукта.</p>
+                        <div class="case-card__columns">
+                            <div>
+                                <div class="case-card__block">
+                                    <h4>Задача</h4>
+                                    <p>Направление разработки сайта и мобильного приложения логистической компании: около 100 специалистов. Бэклог рос, сроки срывались, 8 из 10 обещаний заказчикам переносились. Бизнес упускал выгоду. Требовалось кратно повысить скорость и предсказуемость.</p>
+                                </div>
+                                <div class="case-card__block">
+                                    <h4>Что обнаружили</h4>
+                                    <p>Главные ограничения — неподходящая декомпозиция команд и архитектуры, недостаточные управленческие компетенции некоторых тимлидов разработки, нестабильные приоритеты. Лишние зависимости, перегрузка руководителей и постоянная смена задач снижали предсказуемость.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="case-card__block">
+                                    <h4>Что изменили</h4>
+                                    <p>Пересобрали команды с учётом архитектуры продуктов, добавили недостающие роли. Перестроили работу с бэклогом и приоритетами. Внедрили адаптированный Scrum, обучили команду планированию и оценке. Обновили модули, технологии сборки и поставки продукта.</p>
+                                </div>
+                                <div class="case-card__block case-card__block--result">
+                                    <h4>Результат</h4>
+                                    <p>Скорость реализации бэклога выросла более чем в 2 раза. Критические баги исчезли, существенные сократились более чем на 60%. Бэклог, рассчитанный более чем на 2 года, реализован за 9 месяцев.</p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="case-card__block case-card__block--result">
-                            <h4>Результат</h4>
-                            <p>Скорость реализации бэклога выросла более чем в 2 раза. Критические баги исчезли, существенные сократились более чем на 60%. Бэклог, рассчитанный более чем на 2 года, реализован за 9 месяцев.</p>
+                        <div class="case-diagram" aria-label="Диаграмма результатов кейса">
+                            <p class="case-diagram__title">Ключевые изменения</p>
+                            <div class="case-bars">
+                                <div class="case-bar">
+                                    <span>Скорость</span>
+                                    <div class="case-bar__track"><span class="case-bar__fill" style="width:100%"></span></div>
+                                    <strong>&gt;2×</strong>
+                                </div>
+                                <div class="case-bar">
+                                    <span>Баги</span>
+                                    <div class="case-bar__track"><span class="case-bar__fill" style="width:40%"></span></div>
+                                    <strong>−60%</strong>
+                                </div>
+                                <div class="case-bar">
+                                    <span>Бэклог</span>
+                                    <div class="case-bar__track"><span class="case-bar__fill" style="width:37.5%"></span></div>
+                                    <strong>9 мес.</strong>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <aside class="case-card__metrics" aria-label="Ключевые результаты кейса">
-                        <div class="case-metric">
-                            <span class="case-metric__value">&gt;2×</span>
-                            <span class="case-metric__label">рост скорости реализации бэклога</span>
+                    <article class="case-card">
+                        <div class="case-card__head">
+                            <p class="case-card__meta">Сетевые продукты · Импортозамещение · Крупная корпорация</p>
+                            <h3>Кризисный проект импортозамещения завершён в срок, новый продукт стал флагманским</h3>
                         </div>
-                        <div class="case-metric">
-                            <span class="case-metric__value">−60%</span>
-                            <span class="case-metric__label">существенных багов</span>
+
+                        <div class="case-metrics">
+                            <div class="case-metric-chip">
+                                <strong>в 3 раза</strong>
+                                <span>ускорение работы над проектом</span>
+                            </div>
+                            <div class="case-metric-chip">
+                                <strong>в срок</strong>
+                                <span>контракт выполнен</span>
+                            </div>
+                            <div class="case-metric-chip">
+                                <strong>более 500 млн ₽</strong>
+                                <span>заработала компания</span>
+                            </div>
                         </div>
-                        <div class="case-metric">
-                            <span class="case-metric__value">9 мес.</span>
-                            <span class="case-metric__label">на бэклог, рассчитанный на 2+ года</span>
+
+                        <div class="case-card__columns">
+                            <div>
+                                <div class="case-card__block">
+                                    <h4>Задача</h4>
+                                    <p>Проект замены иностранных сетевых продуктов для крупной корпорации под угрозой неуспешного завершения. MVP с технологическим ядром не был готов. Требовалось втрое ускорить работу, выполнить контракт и избежать санкций.</p>
+                                </div>
+                                <div class="case-card__block">
+                                    <h4>Что обнаружили</h4>
+                                    <p>Первичное ограничение — отсутствие работоспособной технологической основы MVP. Дополнительно: разрушенные коммуникации, неадекватная система управления, дефицит компетенций и ресурсов, демотивация команды. Единого согласованного плана выхода не существовало.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="case-card__block">
+                                    <h4>Что изменили</h4>
+                                    <p>Проверили технологические гипотезы, выбрали аппаратную платформу, библиотеки и базовую архитектуру. Перестроили команды, планирование и работу с бэклогом; обновили состав тимлидов, привлекли и замотивировали специалистов. Ввели управляемый механизм сверхурочных работ, восстановили взаимодействие с заказчиком.</p>
+                                </div>
+                                <div class="case-card__block case-card__block--result">
+                                    <h4>Результат</h4>
+                                    <p>Продукт в срок подготовлен к испытаниям и прошёл опытно-промышленную эксплуатацию. Контракт выполнен, компания заработала более 500 млн ₽ (продукт функционирует и приносит пользу).</p>
+                                </div>
+                            </div>
                         </div>
-                    </aside>
-                </article>
+
+                        <div class="case-diagram" aria-label="Этапы реализации проекта">
+                            <p class="case-diagram__title">Путь к результату</p>
+                            <div class="case-steps">
+                                <div class="case-step"><strong>01</strong>Гипотезы и архитектура</div>
+                                <div class="case-step"><strong>02</strong>Команды и планирование</div>
+                                <div class="case-step"><strong>03</strong>Испытания и эксплуатация</div>
+                                <div class="case-step"><strong>04</strong>Контракт выполнен</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
