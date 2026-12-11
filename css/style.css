@@ -759,14 +759,6 @@ img {
     line-height: 1.45;
 }
 
-.case-card__metrics-note {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 13px;
-}
-
 /* Услуги / форматы */
 .services {
     display: grid;
@@ -2317,9 +2309,6 @@ a.guide-nav__card:hover {
         padding-bottom: 0;
     }
 
-    .case-card__metrics-note {
-        width: 100%;
-    }
 
     .diagnostics__grid {
         grid-template-columns: 1fr;
