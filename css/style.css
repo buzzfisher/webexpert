@@ -3042,14 +3042,14 @@ a.guide-nav__card:hover {
     list-style: none;
 }
 
-.diagnosis-steps li {
+.diagnosis-step {
     padding: 24px 20px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: var(--radius);
 }
 
-.diagnosis-steps li > span {
+.diagnosis-step > span {
     display: block;
     margin-bottom: 18px;
     color: var(--color-accent);
