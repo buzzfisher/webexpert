@@ -750,6 +750,10 @@ img {
     margin-top: 14px;
 }
 
+.case-card__block--wide {
+    margin-top: 18px;
+}
+
 .case-card__block h4 {
     margin-bottom: 6px;
     color: var(--color-accent);
