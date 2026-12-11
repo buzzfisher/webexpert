@@ -679,13 +679,30 @@ img {
 }
 
 .number-card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 14px;
+    row-gap: 8px;
+    align-items: center;
     padding: 22px;
     background: #fff;
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
+}
+
+.number-card__icon {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.number-card strong {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.number-card span {
+    grid-column: 1 / -1;
+    grid-row: 2;
 }
 
 .number-card__icon {
