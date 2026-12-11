@@ -786,38 +786,38 @@ img {
     flex-shrink: 0;
 }
 
-.case-card__block-title--task {
+.case-card__block h4.case-card__block-title--task {
     color: #2f6bff;
 }
 
-.case-card__block-title--task svg {
+.case-card__block h4.case-card__block-title--task svg {
     background: rgba(47, 107, 255, 0.12);
     color: #2f6bff;
 }
 
-.case-card__block-title--discovery {
+.case-card__block h4.case-card__block-title--discovery {
     color: #0f9d8a;
 }
 
-.case-card__block-title--discovery svg {
+.case-card__block h4.case-card__block-title--discovery svg {
     background: rgba(15, 157, 138, 0.12);
     color: #0f9d8a;
 }
 
-.case-card__block-title--change {
+.case-card__block h4.case-card__block-title--change {
     color: #1f9d57;
 }
 
-.case-card__block-title--change svg {
+.case-card__block h4.case-card__block-title--change svg {
     background: rgba(31, 157, 87, 0.12);
     color: #1f9d57;
 }
 
-.case-card__block-title--result {
+.case-card__block h4.case-card__block-title--result {
     color: var(--color-accent);
 }
 
-.case-card__block-title--result svg {
+.case-card__block h4.case-card__block-title--result svg {
     background: rgba(240, 78, 35, 0.12);
     color: var(--color-accent);
 }
