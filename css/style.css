@@ -657,6 +657,16 @@ img {
     line-height: 1.65;
 }
 
+.faq-group__items details p a {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.faq-group__items details p a:hover {
+    text-decoration: underline;
+}
+
 .faq-group__items details:last-child:nth-child(odd) {
     grid-column: 1 / -1;
 }
