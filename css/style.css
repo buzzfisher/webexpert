@@ -671,10 +671,6 @@ img {
     grid-column: 1 / -1;
 }
 
-.numbers__lead {
-    max-width: 760px;
-}
-
 .numbers__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -702,9 +698,13 @@ img {
 }
 
 .number-card strong {
-    color: var(--color-accent);
+    color: var(--color-text);
     font-size: 26px;
     line-height: 1.15;
+}
+
+.number-card--accent strong {
+    color: var(--color-accent);
 }
 
 .number-card span {
