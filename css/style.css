@@ -3108,6 +3108,12 @@ a.guide-nav__card:hover {
     color: rgba(255, 255, 255, 0.65);
 }
 
+.diagnosis-section-note {
+    margin: 24px 0 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+}
+
 .diagnosis-card__head {
     display: flex;
     align-items: center;
@@ -3152,6 +3158,19 @@ a.guide-nav__card:hover {
 
 .diagnosis-steps--three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.diagnosis-steps--five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.diagnosis-steps--five .diagnosis-step {
+    grid-column: span 2;
+}
+
+.diagnosis-steps--five .diagnosis-step:nth-child(4),
+.diagnosis-steps--five .diagnosis-step:nth-child(5) {
+    grid-column: span 3;
 }
 
 .diagnosis-step-list {
@@ -3338,6 +3357,20 @@ a.guide-nav__card:hover {
         grid-template-columns: 1fr;
     }
 
+    .diagnosis-steps--five {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .diagnosis-steps--five .diagnosis-step,
+    .diagnosis-steps--five .diagnosis-step:nth-child(4),
+    .diagnosis-steps--five .diagnosis-step:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .diagnosis-steps--five .diagnosis-step:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
     .diagnostics__session-actions {
         align-items: flex-start;
     }
@@ -3369,6 +3402,14 @@ a.guide-nav__card:hover {
 
     .diagnosis-steps {
         grid-template-columns: 1fr;
+    }
+
+    .diagnosis-steps--five {
+        grid-template-columns: 1fr;
+    }
+
+    .diagnosis-steps--five .diagnosis-step:last-child:nth-child(odd) {
+        grid-column: auto;
     }
 
     .diagnosis-callout {
