@@ -3070,6 +3070,7 @@ a.guide-nav__card:hover {
     border-radius: var(--radius);
 }
 
+.diagnosis-steps > li > span,
 .diagnosis-step > span {
     display: block;
     margin-bottom: 18px;
@@ -3161,16 +3162,7 @@ a.guide-nav__card:hover {
 }
 
 .diagnosis-steps--five {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.diagnosis-steps--five .diagnosis-step {
-    grid-column: span 2;
-}
-
-.diagnosis-steps--five .diagnosis-step:nth-child(4),
-.diagnosis-steps--five .diagnosis-step:nth-child(5) {
-    grid-column: span 3;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .diagnosis-step-list {
@@ -3361,16 +3353,6 @@ a.guide-nav__card:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .diagnosis-steps--five .diagnosis-step,
-    .diagnosis-steps--five .diagnosis-step:nth-child(4),
-    .diagnosis-steps--five .diagnosis-step:nth-child(5) {
-        grid-column: auto;
-    }
-
-    .diagnosis-steps--five .diagnosis-step:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-    }
-
     .diagnostics__session-actions {
         align-items: flex-start;
     }
@@ -3406,10 +3388,6 @@ a.guide-nav__card:hover {
 
     .diagnosis-steps--five {
         grid-template-columns: 1fr;
-    }
-
-    .diagnosis-steps--five .diagnosis-step:last-child:nth-child(odd) {
-        grid-column: auto;
     }
 
     .diagnosis-callout {
