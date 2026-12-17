@@ -1413,9 +1413,10 @@ img {
     transform: translateX(-50%);
     z-index: 200;
     display: flex;
-    align-items: center;
-    gap: 20px;
-    width: min(680px, calc(100% - 32px));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: min(720px, calc(100% - 32px));
     padding: 16px 22px;
     background: var(--color-dark);
     color: rgba(255, 255, 255, 0.85);
@@ -1430,7 +1431,8 @@ img {
 }
 
 .cookie-banner__text {
-    flex: 1;
+    margin: 0;
+    line-height: 1.45;
 }
 
 .cookie-banner a {
@@ -1439,8 +1441,7 @@ img {
 
 .cookie-banner__actions {
     display: flex;
-    gap: 10px;
-    flex-shrink: 0;
+    gap: 12px;
 }
 
 .cookie-banner__btn,
@@ -2839,10 +2840,7 @@ a.guide-nav__card:hover {
 
 
     .cookie-banner {
-        flex-direction: column;
-        align-items: stretch;
         text-align: center;
-        gap: 14px;
     }
 
     .cookie-banner__actions {
