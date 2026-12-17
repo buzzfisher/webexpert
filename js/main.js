@@ -262,7 +262,6 @@ if (leadForm) {
                 topic: leadData.get('Тема') || '',
                 name: leadData.get('Имя') || '',
                 contact: leadData.get('Контакт') || '',
-                comment: leadData.get('Комментарий') || '',
                 consent_privacy: leadData.get('Политика конфиденциальности') === 'Принимаю',
                 consent_terms: leadData.get('Пользовательское соглашение') === 'Принимаю',
                 consent_info: leadData.get('Информационные материалы') === 'Согласен',

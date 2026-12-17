@@ -20,7 +20,7 @@ QUIZ_FORM_ID = os.environ.get('QUIZ_FORM_ID', '').strip()
 FORMS_TOKEN = os.environ.get('FORMS_TOKEN', '').strip()
 ORG_ID = os.environ.get('ORG_ID', '').strip()
 
-LEAD_TEXT_FIELDS = ('topic', 'name', 'contact', 'comment', 'page')
+LEAD_TEXT_FIELDS = ('topic', 'name', 'contact', 'page')
 LEAD_BOOL_FIELDS = ('consent_privacy', 'consent_terms', 'consent_info')
 QUIZ_TEXT_FIELDS = ('contact', 'topic', 'source', 'segment', 'score', 'page')
 QUIZ_BOOL_FIELDS = ('consent_privacy', 'consent_terms', 'consent_email')
