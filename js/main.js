@@ -56,7 +56,7 @@ if ('IntersectionObserver' in window) {
     revealTargets.forEach((target) => revealObserver.observe(target));
 }
 
-const FORM_ENDPOINT = 'https://formspree.io/f/xeakqbwk';
+const FORM_ENDPOINT = 'https://functions.yandexcloud.net/d4evirg64grc9t93gkat';
 
 const leadForm = document.getElementById('leadForm');
 
@@ -133,15 +133,31 @@ if (leadForm) {
         const submitButton = leadForm.querySelector('button[type="submit"]');
         submitButton.disabled = true;
 
+        const leadData = new FormData(leadForm);
+        const leadPayload = {
+            form: 'lead',
+            fields: {
+                topic: leadData.get('Тема') || '',
+                name: leadData.get('Имя') || '',
+                contact: leadData.get('Контакт') || '',
+                comment: leadData.get('Комментарий') || '',
+                consent_privacy: leadData.get('Политика конфиденциальности') === 'Принимаю',
+                consent_terms: leadData.get('Пользовательское соглашение') === 'Принимаю',
+                consent_info: leadData.get('Информационные материалы') === 'Согласен',
+                page: window.location.href,
+                company: leadData.get('company') || '',
+            },
+        };
+
         try {
             const response = await fetch(FORM_ENDPOINT, {
                 method: 'POST',
-                body: new FormData(leadForm),
-                headers: { Accept: 'application/json' },
+                body: JSON.stringify(leadPayload),
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
             });
             const data = await response.json().catch(() => null);
 
-            if (response.ok) {
+            if (response.ok && data && data.ok) {
                 leadForm.reset();
                 const formSuccess = document.getElementById('formSuccess');
                 if (formSuccess) {
@@ -323,27 +339,37 @@ if (quizForm) {
         if (!quizAnswers) {
             return;
         }
-        const data = new FormData(quizLeadForm);
-        data.append('Источник', 'Экспресс-оценка');
-        data.append('Тема', 'Разбор результатов экспресс-оценки');
-        data.append('Сегмент', quizAnswers.segment.title);
-        data.append('Балл', `${quizAnswers.total} из 100`);
-        quizAnswers.answers.forEach((value, index) => data.append(`Вопрос ${index + 1}`, String(value)));
+        const quizData = new FormData(quizLeadForm);
+        const quizFields = {
+            contact: quizData.get('Контакт') || '',
+            topic: 'Разбор результатов экспресс-оценки',
+            source: 'Экспресс-оценка',
+            segment: quizAnswers.segment.title,
+            score: `${quizAnswers.total} из 100`,
+            consent_privacy: quizData.get('Политика конфиденциальности') === 'Принимаю',
+            consent_terms: quizData.get('Пользовательское соглашение') === 'Принимаю',
+            consent_email: quizData.get('Рекомендации по e-mail') === 'Согласен',
+            page: window.location.href,
+            company: quizData.get('company') || '',
+        };
+        quizAnswers.answers.forEach((value, index) => {
+            quizFields[`q${index + 1}`] = value;
+        });
 
         const btn = quizLeadForm.querySelector('button[type="submit"]');
         btn.disabled = true;
         try {
             const response = await fetch(FORM_ENDPOINT, {
                 method: 'POST',
-                body: data,
-                headers: { Accept: 'application/json' },
+                body: JSON.stringify({ form: 'quiz', fields: quizFields }),
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
             });
-            if (response.ok) {
+            const respData = await response.json().catch(() => null);
+            if (response.ok && respData && respData.ok) {
                 document.getElementById('quizLeadHead').hidden = true;
                 quizLeadForm.hidden = true;
                 document.getElementById('quizLeadSuccess').hidden = false;
             } else {
-                const respData = await response.json().catch(() => null);
                 const err = respData && respData.error ? ` (${respData.error})` : '';
                 status.textContent = `Не удалось отправить${err}. Напишите напрямую: inbox@rybakov.expert.`;
                 status.classList.add('form__status--error');

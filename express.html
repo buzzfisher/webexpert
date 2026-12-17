@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=52">
+    <link rel="stylesheet" href="css/style.css?v=95">
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function (m, e, t, r, i, k, a) {
@@ -314,9 +314,10 @@
                         <p>Оставьте контакт — пришлю разбор по вашим ответам и предложения по следующим шагам.</p>
                     </div>
                     <form id="quizLeadForm" novalidate>
+                        <input type="text" name="company" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <input type="text" name="Контакт" placeholder="Телефон или e-mail (обязательно)" required>
                         <label class="quiz-consent">
-                            <input type="checkbox" name="Рекомендации по e-mail" value="Согласен" checked>
+                            <input type="checkbox" name="Рекомендации по e-mail" value="Согласен">
                             <span>Согласен на получение рекомендаций по электронной почте по результатам прохождения теста</span>
                         </label>
                         <label class="quiz-consent">
@@ -355,6 +356,6 @@
         <button class="btn btn--small" id="cookieAccept">Принять</button>
     </div>
 
-    <script src="js/main.js?v=17"></script>
+    <script src="js/main.js?v=18"></script>
 </body>
 </html>
