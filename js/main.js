@@ -1,17 +1,19 @@
 const burger = document.getElementById('burger');
 const nav = document.getElementById('nav');
 
-burger.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('nav--open');
-    burger.setAttribute('aria-expanded', isOpen);
-});
+if (burger && nav) {
+    burger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('nav--open');
+        burger.setAttribute('aria-expanded', isOpen);
+    });
 
-nav.addEventListener('click', (event) => {
-    if (event.target.tagName === 'A') {
-        nav.classList.remove('nav--open');
-        burger.setAttribute('aria-expanded', 'false');
-    }
-});
+    nav.addEventListener('click', (event) => {
+        if (event.target.tagName === 'A') {
+            nav.classList.remove('nav--open');
+            burger.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
 
 const yearEl = document.getElementById('year');
 if (yearEl) {
@@ -19,11 +21,13 @@ if (yearEl) {
 }
 
 const header = document.querySelector('.site-header');
-const onHeaderScroll = () => {
-    header.classList.toggle('site-header--scrolled', window.scrollY > 10);
-};
-window.addEventListener('scroll', onHeaderScroll, { passive: true });
-onHeaderScroll();
+if (header) {
+    const onHeaderScroll = () => {
+        header.classList.toggle('site-header--scrolled', window.scrollY > 10);
+    };
+    window.addEventListener('scroll', onHeaderScroll, { passive: true });
+    onHeaderScroll();
+}
 
 const COOKIE_CONSENT_KEY = 'cookieConsent';
 const COOKIE_CONSENT_TTL = 365 * 24 * 60 * 60 * 1000;
@@ -58,10 +62,14 @@ const readCookieConsent = () => {
 };
 
 const saveCookieConsent = (analytics) => {
-    localStorage.setItem(
-        COOKIE_CONSENT_KEY,
-        JSON.stringify({ analytics, timestamp: Date.now() })
-    );
+    try {
+        localStorage.setItem(
+            COOKIE_CONSENT_KEY,
+            JSON.stringify({ analytics, timestamp: Date.now() })
+        );
+    } catch {
+        // storage may be unavailable in strict privacy mode
+    }
 };
 
 const METRIKA_OPTIONS = {
