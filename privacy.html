@@ -7,19 +7,7 @@
     <meta name="robots" content="noindex">
     <meta name="description" content="Политика конфиденциальности сайта Лаборатории управления (ИП Рыбаков В. И.): порядок обработки персональных данных.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=52">
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function (m, e, t, r, i, k, a) {
-            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
-            m[i].l = 1 * new Date();
-            for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
-            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-        })(window, document, "script", "https://mc.yandex.com/metrika/tag.js", "ym");
-        ym(107027267, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
-    </script>
-    <noscript><div><img src="https://mc.yandex.com/watch/107027267" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-    <!-- /Yandex.Metrika counter -->
+    <link rel="stylesheet" href="css/style.css?v=96">
 </head>
 <body>
 
@@ -89,8 +77,14 @@
             <p>Первичная запись, систематизация, накопление, хранение, уточнение и извлечение персональных данных граждан Российской Федерации осуществляются с использованием баз данных, находящихся на территории Российской Федерации. Трансграничная передача персональных данных не осуществляется.</p>
             <p>Персональные данные могут быть предоставлены государственным органам исключительно в случаях и в порядке, предусмотренных законодательством РФ.</p>
 
-            <h2>6. Файлы cookie</h2>
-            <p>Сайт использует файлы cookie для корректной работы и сбора статистики посещений (в том числе через Яндекс.Метрику). Продолжая пользоваться Сайтом, вы соглашаетесь с использованием cookie. Вы можете отключить сохранение cookie в настройках браузера; при этом отдельные функции Сайта могут работать некорректно.</p>
+            <h2 id="cookies">6. Файлы cookie</h2>
+            <p>Сайт использует два вида файлов cookie и аналогичных технологий (включая локальное хранилище браузера):</p>
+            <ul>
+                <li><strong>Обязательные (необходимые)</strong> — обеспечивают корректную работу Сайта и сохраняют ваш выбор в отношении cookies. Они не собирают статистику посещений и не требуют согласия.</li>
+                <li><strong>Аналитические (Яндекс.Метрика)</strong> — помогают Оператору понимать, как посетители используют Сайт (просмотренные страницы, действия на странице, сведения о браузере и устройстве, IP-адрес). Такие файлы cookie устанавливаются <strong>только после вашего активного согласия</strong> — нажатия кнопки «Принять аналитику» в баннере. До этого момента счётчик Яндекс.Метрики не загружается.</li>
+            </ul>
+            <p>Согласие на использование аналитических файлов cookie действует в течение <strong>1 (одного) года</strong> с момента его получения, после чего Сайт повторно предложит сделать выбор.</p>
+            <p>Вы можете в любой момент изменить свой выбор или отозвать согласие на аналитические cookie — нажмите кнопку <strong>«Настройки cookies»</strong> в подвале любой страницы Сайта и выберите «Только необходимые». При отказе счётчик Яндекс.Метрики не загружается, а ранее установленные файлы cookie Метрики удаляются. Отказ от аналитических cookie не ограничивает доступ к содержанию Сайта. Вы также можете отключить сохранение cookie в настройках браузера; при этом отдельные функции Сайта могут работать некорректно.</p>
 
             <h2>7. Права субъекта персональных данных</h2>
             <p>Вы вправе получать информацию, касающуюся обработки ваших персональных данных, требовать их уточнения, блокирования или удаления, а также отозвать согласие на обработку, направив запрос на адрес <a href="mailto:inbox@rybakov.expert">inbox@rybakov.expert</a>. Вы также вправе обжаловать действия Оператора в Роскомнадзор или в судебном порядке.</p>
@@ -98,6 +92,7 @@
             <h2>8. Контакты оператора</h2>
             <p>ИП Рыбаков Василий Игорьевич<br>
             ИНН: 781423296640 · ОГРНИП: 326784700110788<br>
+            Город: Санкт-Петербург<br>
             E-mail: <a href="mailto:inbox@rybakov.expert">inbox@rybakov.expert</a><br>
             Телефон: <a href="tel:88129990776">8 (812) 999 0 776</a></p>
         </div>
@@ -106,10 +101,18 @@
     <footer class="site-footer">
         <div class="container site-footer__inner">
             <p>© 2026 Василий Рыбаков, Санкт-Петербург. Все права защищены.
-                <span class="site-footer__links"><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Пользовательское соглашение</a> · <a href="offer.html">Оферта</a></span>
+                <span class="site-footer__links"><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Пользовательское соглашение</a> · <a href="offer.html">Оферта</a> · <button class="site-footer__cookie-btn" id="cookieSettings" type="button">Настройки cookies</button></span>
             </p>
         </div>
     </footer>
+
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Настройки файлов cookie" hidden>
+        <p class="cookie-banner__text">Обязательные cookies нужны для работы сайта. Аналитические cookies (Яндекс.Метрика) помогают понимать, как посетители используют сайт. Подробнее — в <a href="privacy.html#cookies">политике конфиденциальности</a>.</p>
+        <div class="cookie-banner__actions">
+            <button class="btn btn--small cookie-banner__btn" id="cookieAccept" type="button">Принять аналитику</button>
+            <button class="btn btn--small cookie-banner__btn cookie-banner__btn--secondary" id="cookieReject" type="button">Только необходимые</button>
+        </div>
+    </div>
 
 </body>
 </html>

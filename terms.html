@@ -8,19 +8,7 @@
     <meta name="description" content="Пользовательское соглашение сайта Лаборатории управления: условия использования материалов и сервисов сайта.">
     <meta name="robots" content="noindex">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=52">
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function (m, e, t, r, i, k, a) {
-            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
-            m[i].l = 1 * new Date();
-            for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
-            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-        })(window, document, "script", "https://mc.yandex.com/metrika/tag.js", "ym");
-        ym(107027267, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
-    </script>
-    <noscript><div><img src="https://mc.yandex.com/watch/107027267" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-    <!-- /Yandex.Metrika counter -->
+    <link rel="stylesheet" href="css/style.css?v=96">
 </head>
 <body>
 
@@ -80,10 +68,18 @@
     <footer class="site-footer">
         <div class="container site-footer__inner">
             <p>© 2026 Василий Рыбаков, Санкт-Петербург. Все права защищены.
-                <span class="site-footer__links"><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Пользовательское соглашение</a> · <a href="offer.html">Оферта</a></span>
+                <span class="site-footer__links"><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Пользовательское соглашение</a> · <a href="offer.html">Оферта</a> · <button class="site-footer__cookie-btn" id="cookieSettings" type="button">Настройки cookies</button></span>
             </p>
         </div>
     </footer>
+
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Настройки файлов cookie" hidden>
+        <p class="cookie-banner__text">Обязательные cookies нужны для работы сайта. Аналитические cookies (Яндекс.Метрика) помогают понимать, как посетители используют сайт. Подробнее — в <a href="privacy.html#cookies">политике конфиденциальности</a>.</p>
+        <div class="cookie-banner__actions">
+            <button class="btn btn--small cookie-banner__btn" id="cookieAccept" type="button">Принять аналитику</button>
+            <button class="btn btn--small cookie-banner__btn cookie-banner__btn--secondary" id="cookieReject" type="button">Только необходимые</button>
+        </div>
+    </div>
 
 </body>
 </html>

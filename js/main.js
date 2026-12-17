@@ -25,17 +25,131 @@ const onHeaderScroll = () => {
 window.addEventListener('scroll', onHeaderScroll, { passive: true });
 onHeaderScroll();
 
+const COOKIE_CONSENT_KEY = 'cookieConsent';
+const COOKIE_CONSENT_TTL = 365 * 24 * 60 * 60 * 1000;
+const METRIKA_ID = 107027267;
+
 const cookieBanner = document.getElementById('cookieBanner');
 const cookieAccept = document.getElementById('cookieAccept');
+const cookieReject = document.getElementById('cookieReject');
+const cookieSettings = document.getElementById('cookieSettings');
 
-if (!localStorage.getItem('cookieConsent')) {
-    cookieBanner.hidden = false;
+let metrikaLoaded = false;
+
+const readCookieConsent = () => {
+    try {
+        const raw = localStorage.getItem(COOKIE_CONSENT_KEY);
+        if (!raw) {
+            return null;
+        }
+        const parsed = JSON.parse(raw);
+        if (
+            parsed &&
+            typeof parsed.analytics === 'boolean' &&
+            typeof parsed.timestamp === 'number' &&
+            Date.now() - parsed.timestamp < COOKIE_CONSENT_TTL
+        ) {
+            return parsed;
+        }
+    } catch {
+        return null;
+    }
+    return null;
+};
+
+const saveCookieConsent = (analytics) => {
+    localStorage.setItem(
+        COOKIE_CONSENT_KEY,
+        JSON.stringify({ analytics, timestamp: Date.now() })
+    );
+};
+
+const METRIKA_OPTIONS = {
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true,
+    webvisor: true,
+};
+
+const initMetrika = () => {
+    if (metrikaLoaded) {
+        if (typeof window.ym === 'function') {
+            window.ym(METRIKA_ID, 'init', METRIKA_OPTIONS);
+        }
+        return;
+    }
+    metrikaLoaded = true;
+    (function (m, e, t, r, i, k, a) {
+        m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+        m[i].l = 1 * new Date();
+        for (let j = 0; j < document.scripts.length; j++) {
+            if (document.scripts[j].src === r) { return; }
+        }
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.com/metrika/tag.js', 'ym');
+    window.ym(METRIKA_ID, 'init', METRIKA_OPTIONS);
+};
+
+const clearMetrikaCookies = () => {
+    const host = window.location.hostname;
+    const domains = ['', `; domain=${host}`, `; domain=.${host.replace(/^www\./, '')}`];
+    document.cookie.split(';').forEach((entry) => {
+        const name = entry.split('=')[0].trim();
+        if (name.startsWith('_ym_')) {
+            domains.forEach((domain) => {
+                document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}; SameSite=Lax`;
+            });
+        }
+    });
+};
+
+const stopMetrika = () => {
+    if (metrikaLoaded && typeof window.ym === 'function') {
+        try {
+            window.ym(METRIKA_ID, 'destruct');
+        } catch {
+            // ignore
+        }
+    }
+    clearMetrikaCookies();
+};
+
+if (cookieBanner) {
+    const consent = readCookieConsent();
+    if (consent) {
+        if (consent.analytics) {
+            initMetrika();
+        }
+    } else {
+        cookieBanner.hidden = false;
+    }
+
+    if (cookieAccept) {
+        cookieAccept.addEventListener('click', () => {
+            saveCookieConsent(true);
+            cookieBanner.hidden = true;
+            initMetrika();
+        });
+    }
+
+    if (cookieReject) {
+        cookieReject.addEventListener('click', () => {
+            saveCookieConsent(false);
+            cookieBanner.hidden = true;
+            stopMetrika();
+        });
+    }
+
+    if (cookieSettings) {
+        cookieSettings.addEventListener('click', () => {
+            cookieBanner.hidden = false;
+        });
+    }
 }
-
-cookieAccept.addEventListener('click', () => {
-    localStorage.setItem('cookieConsent', 'accepted');
-    cookieBanner.hidden = true;
-});
 
 if ('IntersectionObserver' in window) {
     const revealTargets = document.querySelectorAll(
