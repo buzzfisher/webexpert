@@ -178,6 +178,123 @@ if ('IntersectionObserver' in window) {
     revealTargets.forEach((target) => revealObserver.observe(target));
 }
 
+const getRequiredErrorMessage = (field) => {
+    if (field.type === 'checkbox') {
+        return 'Отметьте обязательные согласия, чтобы продолжить';
+    }
+    if (field.id === 'leadSubject') {
+        return 'Выберите тему обращения';
+    }
+    if (field.name === 'Контакт') {
+        return 'Укажите телефон или e-mail';
+    }
+    return 'Заполните это поле';
+};
+
+const clearFieldError = (field) => {
+    const form = field.closest('form');
+    if (!form) {
+        return;
+    }
+    if (field.type === 'checkbox') {
+        field.closest('label')?.classList.remove('field--invalid');
+        const requiredBoxes = Array.from(
+            form.querySelectorAll('input[type="checkbox"][required]')
+        );
+        if (requiredBoxes.every((box) => box.checked)) {
+            form.querySelector('.form-error--consents')?.remove();
+        }
+        return;
+    }
+    field.classList.remove('field--invalid');
+    field.removeAttribute('aria-invalid');
+    if (field.id === 'leadSubject') {
+        document.getElementById('leadSubjectBtn')?.classList.remove('field--invalid');
+        field.closest('.form__field')?.querySelector('.form-error')?.remove();
+        return;
+    }
+    if (field.nextElementSibling?.classList?.contains('form-error')) {
+        field.nextElementSibling.remove();
+    }
+};
+
+const validateRequiredFields = (form) => {
+    form.querySelectorAll('.form-error').forEach((el) => el.remove());
+    form.querySelectorAll('.field--invalid').forEach((el) => el.classList.remove('field--invalid'));
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+
+    const requiredFields = Array.from(
+        form.querySelectorAll('input[required], select[required], textarea[required]')
+    ).filter((field) => !field.classList.contains('form-hp'));
+
+    let firstInvalid = null;
+    let consentsMessageShown = false;
+
+    requiredFields.forEach((field) => {
+        const isEmpty = field.type === 'checkbox' ? !field.checked : !field.value.trim();
+        if (!isEmpty) {
+            return;
+        }
+        if (!firstInvalid) {
+            firstInvalid = field;
+        }
+
+        if (field.type === 'checkbox') {
+            field.closest('label')?.classList.add('field--invalid');
+            if (!consentsMessageShown) {
+                consentsMessageShown = true;
+                const errorEl = document.createElement('p');
+                errorEl.className = 'form-error form-error--consents';
+                errorEl.setAttribute('role', 'alert');
+                errorEl.textContent = getRequiredErrorMessage(field);
+
+                const consentsGroup = field.closest('.form__consents');
+                if (consentsGroup) {
+                    consentsGroup.insertAdjacentElement('afterend', errorEl);
+                } else {
+                    form.insertBefore(errorEl, form.querySelector('button[type="submit"]'));
+                }
+            }
+            return;
+        }
+
+        field.setAttribute('aria-invalid', 'true');
+        const errorEl = document.createElement('p');
+        errorEl.className = 'form-error';
+        errorEl.setAttribute('role', 'alert');
+        errorEl.textContent = getRequiredErrorMessage(field);
+
+        if (field.type === 'hidden') {
+            document.getElementById('leadSubjectBtn')?.classList.add('field--invalid');
+            (field.closest('.form__field') || field.parentElement).appendChild(errorEl);
+        } else {
+            field.classList.add('field--invalid');
+            field.insertAdjacentElement('afterend', errorEl);
+        }
+    });
+
+    if (firstInvalid) {
+        const focusTarget = firstInvalid.type === 'hidden'
+            ? document.getElementById('leadSubjectBtn')
+            : firstInvalid;
+        focusTarget?.focus({ preventScroll: true });
+        (focusTarget || firstInvalid).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+    }
+    return true;
+};
+
+const attachLiveValidation = (form) => {
+    const handler = (event) => {
+        const field = event.target;
+        if (field && field.matches && field.matches('input, select, textarea')) {
+            clearFieldError(field);
+        }
+    };
+    form.addEventListener('input', handler);
+    form.addEventListener('change', handler);
+};
+
 const FORM_ENDPOINT = 'https://functions.yandexcloud.net/d4evirg64grc9t93gkat';
 
 const leadForm = document.getElementById('leadForm');
@@ -207,6 +324,7 @@ if (selectBtn && selectList) {
         item.setAttribute('aria-selected', 'true');
         const hiddenInput = document.getElementById('leadSubject');
         hiddenInput.value = item.dataset.value;
+        clearFieldError(hiddenInput);
         subjectValueLabel.textContent = item.dataset.value;
         closeList();
     });
@@ -228,9 +346,12 @@ if (leadForm) {
     const subjectSelect = document.getElementById('leadSubject');
     const status = document.getElementById('formStatus');
 
+    attachLiveValidation(leadForm);
+
     document.querySelectorAll('[data-subject]').forEach((button) => {
         button.addEventListener('click', () => {
             subjectSelect.value = button.dataset.subject;
+            clearFieldError(subjectSelect);
             if (subjectValueLabel) {
                 subjectValueLabel.textContent = button.dataset.subject;
             }
@@ -241,8 +362,7 @@ if (leadForm) {
         event.preventDefault();
         status.className = 'form__status';
 
-        if (!leadForm.checkValidity()) {
-            leadForm.reportValidity();
+        if (!validateRequiredFields(leadForm)) {
             return;
         }
 
@@ -449,12 +569,13 @@ if (quizForm) {
     });
 
     const quizLeadForm = document.getElementById('quizLeadForm');
+    attachLiveValidation(quizLeadForm);
+
     quizLeadForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         const status = document.getElementById('quizLeadStatus');
         status.className = 'form__status form__status--light';
-        if (!quizLeadForm.checkValidity()) {
-            quizLeadForm.reportValidity();
+        if (!validateRequiredFields(quizLeadForm)) {
             return;
         }
         if (!quizAnswers) {

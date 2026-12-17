@@ -1405,6 +1405,41 @@ img {
     color: #ff9d85;
 }
 
+.form-error {
+    margin: 6px 0 0;
+    color: #ff9d85;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.form > .form-error,
+#quizLeadForm > .form-error {
+    margin-top: -8px;
+}
+
+.form > input.field--invalid,
+.form__field input.field--invalid,
+.select__btn.field--invalid,
+#quizLeadForm input[type="text"].field--invalid {
+    border-color: #ff9d85;
+}
+
+label.field--invalid {
+    color: #ff9d85;
+}
+
+.quiz-result__lead .form-error {
+    color: var(--color-accent-hover);
+}
+
+.quiz-result__lead label.field--invalid {
+    color: var(--color-accent-hover);
+}
+
+.form__status--light.form__status--error {
+    color: var(--color-accent-hover);
+}
+
 /* Cookie-баннер */
 .cookie-banner {
     position: fixed;
