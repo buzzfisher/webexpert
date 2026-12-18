@@ -33,10 +33,15 @@ const COOKIE_CONSENT_KEY = 'cookieConsent';
 const COOKIE_CONSENT_TTL = 365 * 24 * 60 * 60 * 1000;
 const METRIKA_ID = 107027267;
 
+const cookieOverlay = document.getElementById('cookieOverlay');
 const cookieBanner = document.getElementById('cookieBanner');
 const cookieAccept = document.getElementById('cookieAccept');
 const cookieReject = document.getElementById('cookieReject');
-const cookieSettings = document.getElementById('cookieSettings');
+const cookieToggleSettings = document.getElementById('cookieToggleSettings');
+const cookieSettingsPanel = document.getElementById('cookieSettingsPanel');
+const cookieAnalyticsToggle = document.getElementById('cookieAnalyticsToggle');
+const cookieSaveSettings = document.getElementById('cookieSaveSettings');
+const cookieReopen = document.getElementById('cookieReopen');
 
 let metrikaLoaded = false;
 
@@ -127,36 +132,95 @@ const stopMetrika = () => {
 };
 
 if (cookieBanner) {
-    const consent = readCookieConsent();
-    if (consent) {
-        if (consent.analytics) {
+    let hideTimer = null;
+
+    const setSettingsOpen = (isOpen) => {
+        if (!cookieSettingsPanel || !cookieToggleSettings) {
+            return;
+        }
+        cookieSettingsPanel.hidden = !isOpen;
+        cookieToggleSettings.setAttribute('aria-expanded', String(isOpen));
+        cookieToggleSettings.textContent = isOpen ? 'Скрыть настройки' : 'Настроить';
+    };
+
+    const openCookieBanner = (expandSettings = false) => {
+        if (hideTimer) {
+            clearTimeout(hideTimer);
+            hideTimer = null;
+        }
+        const consent = readCookieConsent();
+        if (cookieAnalyticsToggle) {
+            cookieAnalyticsToggle.checked = Boolean(consent && consent.analytics);
+        }
+        setSettingsOpen(expandSettings);
+        if (cookieReopen) {
+            cookieReopen.hidden = true;
+        }
+        if (cookieOverlay) {
+            cookieOverlay.hidden = false;
+        }
+        cookieBanner.hidden = false;
+        requestAnimationFrame(() => {
+            cookieOverlay?.classList.add('cookie-overlay--visible');
+            cookieBanner.classList.add('cookie-banner--visible');
+        });
+        cookieAccept?.focus({ preventScroll: true });
+    };
+
+    const closeCookieBanner = () => {
+        cookieOverlay?.classList.remove('cookie-overlay--visible');
+        cookieBanner.classList.remove('cookie-banner--visible');
+        if (cookieReopen) {
+            cookieReopen.hidden = false;
+        }
+        hideTimer = setTimeout(() => {
+            cookieBanner.hidden = true;
+            if (cookieOverlay) {
+                cookieOverlay.hidden = true;
+            }
+            hideTimer = null;
+        }, 300);
+    };
+
+    const applyCookieConsent = (analytics) => {
+        saveCookieConsent(analytics);
+        closeCookieBanner();
+        if (analytics) {
+            initMetrika();
+        } else {
+            stopMetrika();
+        }
+    };
+
+    const savedConsent = readCookieConsent();
+    if (savedConsent) {
+        if (savedConsent.analytics) {
             initMetrika();
         }
+        if (cookieReopen) {
+            cookieReopen.hidden = false;
+        }
     } else {
-        cookieBanner.hidden = false;
+        openCookieBanner(false);
     }
 
-    if (cookieAccept) {
-        cookieAccept.addEventListener('click', () => {
-            saveCookieConsent(true);
-            cookieBanner.hidden = true;
-            initMetrika();
-        });
-    }
+    cookieAccept?.addEventListener('click', () => applyCookieConsent(true));
+    cookieReject?.addEventListener('click', () => applyCookieConsent(false));
+    cookieSaveSettings?.addEventListener('click', () => {
+        applyCookieConsent(Boolean(cookieAnalyticsToggle?.checked));
+    });
 
-    if (cookieReject) {
-        cookieReject.addEventListener('click', () => {
-            saveCookieConsent(false);
-            cookieBanner.hidden = true;
-            stopMetrika();
-        });
-    }
+    cookieToggleSettings?.addEventListener('click', () => {
+        const isOpen = cookieSettingsPanel ? cookieSettingsPanel.hidden : false;
+        setSettingsOpen(isOpen);
+    });
 
-    if (cookieSettings) {
-        cookieSettings.addEventListener('click', () => {
-            cookieBanner.hidden = false;
-        });
-    }
+    cookieReopen?.addEventListener('click', () => openCookieBanner(true));
+
+    cookieOverlay?.addEventListener('click', () => {
+        cookieBanner.classList.add('cookie-banner--visible');
+        cookieAccept?.focus({ preventScroll: true });
+    });
 }
 
 if ('IntersectionObserver' in window) {

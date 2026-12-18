@@ -18,7 +18,7 @@
     <script type="application/ld+json">
     { "@context":"https://schema.org", "@type":"Article", "headline":"Старт серии постов про управленческий хаос — Василий Рыбаков", "datePublished":"2026-04-09", "dateModified":"2026-04-09", "author":{"@type":"Person","name":"Василий Рыбаков"}, "publisher":{"@type":"Person","name":"Василий Рыбаков"}, "mainEntityOfPage":{"@type":"WebPage"}, "image":"https://rybakov.expert/img/prichiny-upravlencheskogo-haosa.jpg" }
     </script>
-    <link rel="stylesheet" href="../../css/style.css?v=98">
+    <link rel="stylesheet" href="../../css/style.css?v=99">
 </head>
 <body>
 
@@ -97,19 +97,42 @@
     <footer class="site-footer">
         <div class="container site-footer__inner">
             <p>© <span id="year">2026</span> Василий Рыбаков, Санкт-Петербург. Все права защищены.
-                <span class="site-footer__links"><a href="../../privacy.html">Политика конфиденциальности</a> · <a href="../../terms.html">Пользовательское соглашение</a> · <a href="../../offer.html">Оферта</a> · <button class="site-footer__cookie-btn" id="cookieSettings" type="button">Настройки cookies</button></span>
+                <span class="site-footer__links"><a href="../../privacy.html">Политика конфиденциальности</a> · <a href="../../terms.html">Пользовательское соглашение</a> · <a href="../../offer.html">Оферта</a></span>
             </p>
         </div>
     </footer>
 
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Настройки файлов cookie" hidden>
-        <p class="cookie-banner__text">Обязательные cookies нужны для работы сайта. Аналитические cookies (Яндекс.Метрика) помогают понимать, как посетители используют сайт. Подробнее — в <a href="../../privacy.html#cookies">политике конфиденциальности</a>.</p>
+    <div class="cookie-overlay" id="cookieOverlay" hidden></div>
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle" hidden>
+        <h2 class="cookie-banner__title" id="cookieBannerTitle">Мы используем файлы cookie</h2>
+        <p class="cookie-banner__text">Обязательные файлы cookie нужны, чтобы сайт работал. Аналитические файлы cookie (сервис «Яндекс.Метрика») помогают понять, как посетители пользуются сайтом, — они устанавливаются только с вашего согласия. Подробнее: <a href="../../privacy.html#cookies" target="_blank" rel="noopener">Политика конфиденциальности</a>.</p>
         <div class="cookie-banner__actions">
-            <button class="btn btn--small cookie-banner__btn" id="cookieAccept" type="button">Принять аналитику</button>
-            <button class="btn btn--small cookie-banner__btn cookie-banner__btn--secondary" id="cookieReject" type="button">Только необходимые</button>
+            <button class="cookie-btn cookie-btn--primary" id="cookieAccept" type="button">Принять все</button>
+            <button class="cookie-btn" id="cookieReject" type="button">Только обязательные</button>
+            <button class="cookie-btn" id="cookieToggleSettings" type="button" aria-expanded="false" aria-controls="cookieSettingsPanel">Настроить</button>
+        </div>
+        <div class="cookie-settings" id="cookieSettingsPanel" hidden>
+            <div class="cookie-category">
+                <div class="cookie-category__info">
+                    <strong>Обязательные</strong>
+                    <span>Работа сайта и сохранение вашего выбора. Всегда включены.</span>
+                </div>
+            <input type="checkbox" checked disabled aria-label="Обязательные cookies всегда включены">
+            </div>
+            <div class="cookie-category">
+                <div class="cookie-category__info">
+                    <strong>Аналитические (Яндекс.Метрика)</strong>
+                    <span>Статистика посещений и действий на сайте. Устанавливаются только с вашего согласия, отключаются в любой момент.</span>
+                </div>
+            <input type="checkbox" id="cookieAnalyticsToggle" aria-label="Аналитические cookies">
+            </div>
+            <div class="cookie-settings__actions">
+                <button class="cookie-btn cookie-btn--primary" id="cookieSaveSettings" type="button">Сохранить выбор</button>
+            </div>
         </div>
     </div>
+    <button class="cookie-reopen" id="cookieReopen" type="button" hidden><span class="cookie-reopen__full">Настройки cookies</span><span class="cookie-reopen__short">Cookies</span></button>
 
-    <script src="../../js/main.js?v=22"></script>
+    <script src="../../js/main.js?v=23"></script>
 </body>
 </html>
