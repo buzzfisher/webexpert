@@ -671,6 +671,10 @@ img {
     grid-column: 1 / -1;
 }
 
+.numbers__lead {
+    max-width: 940px;
+}
+
 .numbers__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3427,6 +3431,10 @@ a.guide-nav__card:hover {
 
 .diagnosis-step-list li + li {
     margin-top: 6px;
+}
+
+.diagnosis-tech-lead {
+    max-width: 940px;
 }
 
 .diagnosis-tech-grid {
