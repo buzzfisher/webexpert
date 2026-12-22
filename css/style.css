@@ -675,6 +675,36 @@ img {
     max-width: 940px;
 }
 
+.book__grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.book__cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(38, 38, 34, 0.22);
+}
+
+.book__content h2 {
+    margin-bottom: 14px;
+}
+
+.book__lead {
+    margin: 0 0 22px;
+    max-width: none;
+}
+
+.book__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 .numbers__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2934,6 +2964,16 @@ a.guide-nav__card:hover {
 
     .numbers__grid {
         grid-template-columns: 1fr;
+    }
+
+    .book__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .book__cover {
+        max-width: 200px;
+        margin: 0 auto;
     }
 
     .mini-case__top {
