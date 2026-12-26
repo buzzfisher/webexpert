@@ -677,9 +677,16 @@ img {
 
 .book__grid {
     display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 40px;
+    grid-template-columns: minmax(0, 480px) 1fr;
+    gap: 48px;
     align-items: center;
+}
+
+@media (max-width: 960px) {
+    .book__grid {
+        grid-template-columns: minmax(0, 320px) 1fr;
+        gap: 32px;
+    }
 }
 
 .book__cover img {
@@ -2972,7 +2979,7 @@ a.guide-nav__card:hover {
     }
 
     .book__cover {
-        max-width: 200px;
+        max-width: 240px;
         margin: 0 auto;
     }
 
