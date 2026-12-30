@@ -2275,6 +2275,8 @@ label.field--invalid {
 }
 
 .blog-card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -2290,14 +2292,46 @@ label.field--invalid {
     box-shadow: 0 10px 28px rgba(38, 38, 34, 0.08);
 }
 
-.blog-card__thumb {
-    display: block;
-    width: calc(100% + 56px);
-    max-width: none;
-    height: 170px;
+.blog-card--photo {
+    background: var(--color-dark);
+    color: #fff;
+    min-height: 260px;
+    justify-content: flex-end;
+    border-color: transparent;
+}
+
+.blog-card__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    margin: -26px -28px 16px;
-    border-radius: var(--radius) var(--radius) 0 0;
+    transform: scale(1.06);
+    filter: blur(1.5px) brightness(0.9);
+    transition: transform var(--tr);
+}
+
+.blog-card--photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(38, 38, 34, 0.45) 0%, rgba(38, 38, 34, 0.88) 100%);
+}
+
+.blog-card--photo > *:not(.blog-card__bg) {
+    position: relative;
+    z-index: 2;
+}
+
+.blog-card--photo:hover {
+    border-color: transparent;
+    box-shadow: 0 12px 30px rgba(38, 38, 34, 0.28);
+}
+
+.blog-card--photo:hover .blog-card__bg {
+    transform: scale(1.12);
 }
 
 .blog-card__meta {
@@ -2315,9 +2349,17 @@ label.field--invalid {
     color: var(--color-accent);
 }
 
+.blog-card--photo .blog-card__type {
+    color: #ff9d85;
+}
+
 .blog-card__date {
     font-size: 14px;
     color: var(--color-muted);
+}
+
+.blog-card--photo .blog-card__date {
+    color: rgba(255, 255, 255, 0.75);
 }
 
 .blog-card__title {
@@ -2334,9 +2376,22 @@ label.field--invalid {
     color: var(--color-accent);
 }
 
+.blog-card--photo .blog-card__title,
+.blog-card--photo .blog-card__title a {
+    color: #fff;
+}
+
+.blog-card--photo .blog-card__title a:hover {
+    color: #ff9d85;
+}
+
 .blog-card__excerpt {
     font-size: 15px;
     color: var(--color-olive);
+}
+
+.blog-card--photo .blog-card__excerpt {
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .blog-tabs {

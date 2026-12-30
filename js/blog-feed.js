@@ -37,8 +37,9 @@
         card.className = 'blog-card';
 
         if (item.image) {
+            card.classList.add('blog-card--photo');
             const thumb = document.createElement('img');
-            thumb.className = 'blog-card__thumb';
+            thumb.className = 'blog-card__bg';
             thumb.src = prefix + item.image;
             thumb.alt = item.title;
             thumb.loading = 'lazy';
